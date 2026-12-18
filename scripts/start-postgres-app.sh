@@ -9,10 +9,10 @@ PROJECT_ROOT="$(
 cd "$PROJECT_ROOT"
 
 echo "=========================================="
-echo "TRUST-QA POSTGRESQL APPLICATION"
+echo "TRUST-QA POSTGRESQL AND FLYWAY"
 echo "=========================================="
 
-# Verify environment file
+# Verify configuration file
 
 if [[ ! -f .env ]]; then
 
@@ -25,17 +25,23 @@ fi
 
 source .env
 
-# Check required configuration
+# Validate configuration
 
-: "${POSTGRES_DB:?POSTGRES_DB is required}"
+: "${POSTGRES_DB:?Missing POSTGRES_DB}"
 
-: "${POSTGRES_PORT:?POSTGRES_PORT is required}"
+: "${POSTGRES_PORT:?Missing POSTGRES_PORT}"
 
-: "${APP_DB_USER:?APP_DB_USER is required}"
+: "${APP_DB_USER:?Missing APP_DB_USER}"
 
-: "${APP_DB_PASSWORD:?APP_DB_PASSWORD is required}"
+: "${APP_DB_PASSWORD:?Missing APP_DB_PASSWORD}"
+
+: "${MIGRATION_DB_USER:?Missing MIGRATION_DB_USER}"
+
+: "${MIGRATION_DB_PASSWORD:?Missing MIGRATION_DB_PASSWORD}"
 
 APP_PORT="${APP_PORT:-8085}"
+
+# Start PostgreSQL
 
 echo
 echo "Starting PostgreSQL infrastructure"
@@ -46,29 +52,56 @@ docker compose up \
     --wait-timeout 120 \
     postgres
 
+# Verify infrastructure
+
 echo
-echo "Checking database infrastructure"
+echo "Verifying PostgreSQL infrastructure"
 
 ./scripts/check-postgres.sh
 
-echo
-echo "Database: $POSTGRES_DB"
-echo "PostgreSQL port: $POSTGRES_PORT"
-echo "Application port: $APP_PORT"
+# Verify migration account
 
-# Export application configuration only
+echo
+echo "Verifying Flyway migration credentials"
+
+PGPASSWORD="$MIGRATION_DB_PASSWORD" \
+PGCONNECT_TIMEOUT=5 \
+psql \
+    -X \
+    -h 127.0.0.1 \
+    -p "$POSTGRES_PORT" \
+    -U "$MIGRATION_DB_USER" \
+    -d "$POSTGRES_DB" \
+    -v ON_ERROR_STOP=1 \
+    -c "SELECT current_user, current_schema();"
+
+# Export Spring Boot variables
 
 export POSTGRES_DB
 export POSTGRES_PORT
+
 export APP_DB_USER
 export APP_DB_PASSWORD
+
+export MIGRATION_DB_USER
+export MIGRATION_DB_PASSWORD
+
 export APP_PORT
 
-unset POSTGRES_PASSWORD
+# Remove administrator credentials
+# from the application environment
+
 unset POSTGRES_USER
+unset POSTGRES_PASSWORD
 
 echo
-echo "Starting Spring Boot with postgres profile"
+echo "Database: $POSTGRES_DB"
+echo "Application user: $APP_DB_USER"
+echo "Migration user: $MIGRATION_DB_USER"
+echo "Application port: $APP_PORT"
+
+echo
+echo "Starting Spring Boot application"
 
 exec mvn spring-boot:run \
     -Dspring-boot.run.profiles=postgres
