@@ -93,12 +93,68 @@
                 <artifactId>maven-surefire-plugin</artifactId>
             </plugin>
 
+            <!-- Maven Failsafe Integration Testing -->
+<plugin>
+
+    <groupId>org.apache.maven.plugins</groupId>
+
+    <artifactId>maven-failsafe-plugin</artifactId>
+
+    <version>3.5.4</version>
+
+    <configuration>
+
+        <includes>
+            <include>**/*IT.java</include>
+        </includes>
+
+        <classesDirectory>
+            ${project.build.outputDirectory}
+        </classesDirectory>
+
+        <failIfNoTests>true</failIfNoTests>
+
+        <systemPropertyVariables>
+            <spring.profiles.active>
+                test
+            </spring.profiles.active>
+        </systemPropertyVariables>
+
+    </configuration>
+
+    <executions>
+
+        <execution>
+
+            <id>integration-tests</id>
+
+            <goals>
+                <goal>integration-test</goal>
+                <goal>verify</goal>
+            </goals>
+
+        </execution>
+
+    </executions>
+
+</plugin>
+
             <!-- JaCoCo Code Coverage -->
             <plugin>
 
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
                 <version>${jacoco.version}</version>
+
+                <configuration>
+
+    <append>true</append>
+
+    <destFile>
+        ${project.build.directory}/jacoco.exec
+    </destFile>
+
+</configuration>
 
                 <executions>
 

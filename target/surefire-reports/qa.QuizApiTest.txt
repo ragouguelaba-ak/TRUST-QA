@@ -1,4 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: qa.QuizApiTest
 -------------------------------------------------------------------------------
-Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.689 s -- in qa.QuizApiTest
+Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.729 s -- in qa.QuizApiTest

@@ -8,5 +8,7 @@
 /home/kodis/Projects/TRUST-QA/src/test/java/qa/course/controller/CourseControllerTest.java
 /home/kodis/Projects/TRUST-QA/src/test/java/qa/course/controller/CourseValidationTest.java
 /home/kodis/Projects/TRUST-QA/src/test/java/qa/course/entity/CourseTest.java
+/home/kodis/Projects/TRUST-QA/src/test/java/qa/course/integration/CourseApiIT.java
+/home/kodis/Projects/TRUST-QA/src/test/java/qa/course/integration/CourseData.java
 /home/kodis/Projects/TRUST-QA/src/test/java/qa/course/repository/CourseRepositoryTest.java
 /home/kodis/Projects/TRUST-QA/src/test/java/qa/course/service/CourseServiceTest.java
