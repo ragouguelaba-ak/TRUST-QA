@@ -1,4 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: qa.QuizTest
 -------------------------------------------------------------------------------
-Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.020 s -- in qa.QuizTest
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.031 s -- in qa.QuizTest

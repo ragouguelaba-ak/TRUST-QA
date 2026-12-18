@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>GlobalExceptionHandler.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TRUST-QA</a> &gt; <a href="index.source.html" class="el_package">qa.course.exception</a> &gt; <span class="el_source">GlobalExceptionHandler.java</span></div><h1>GlobalExceptionHandler.java</h1><pre class="source lang-java linenums">package qa.course.exception;
+
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.DuplicateKeyException;
+import org.springframework.dao.OptimisticLockingFailureException;
+
+import org.springframework.http.ResponseEntity;
+
+import org.springframework.http.converter
+        .HttpMessageNotReadableException;
+
+import org.springframework.web.bind
+        .MethodArgumentNotValidException;
+
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import org.springframework.web.method.annotation
+        .MethodArgumentTypeMismatchException;
+
+import qa.course.controller.CourseController;
+
+import java.sql.SQLException;
+
+import java.util.List;
+
+@RestControllerAdvice(
+        assignableTypes = CourseController.class
+)
+<span class="fc" id="L30">public class GlobalExceptionHandler {</span>
+
+    // Invalid request fields
+    @ExceptionHandler(
+            MethodArgumentNotValidException.class
+    )
+    public ResponseEntity&lt;ApiErrorResponse&gt; invalid(
+            MethodArgumentNotValidException ex
+    ) {
+
+<span class="fc" id="L40">        List&lt;String&gt; fields = ex</span>
+<span class="fc" id="L41">                .getBindingResult()</span>
+<span class="fc" id="L42">                .getFieldErrors()</span>
+<span class="fc" id="L43">                .stream()</span>
+<span class="fc" id="L44">                .map(error -&gt; error.getField())</span>
+<span class="fc" id="L45">                .distinct()</span>
+<span class="fc" id="L46">                .sorted()</span>
+<span class="fc" id="L47">                .toList();</span>
+
+<span class="fc" id="L49">        ApiErrorResponse response =</span>
+                new ApiErrorResponse(
+                        400,
+                        &quot;VALIDATION_FAILED&quot;,
+                        fields
+                );
+
+<span class="fc" id="L56">        return ResponseEntity</span>
+<span class="fc" id="L57">                .badRequest()</span>
+<span class="fc" id="L58">                .body(response);</span>
+    }
+
+    // Invalid UUID
+    @ExceptionHandler(
+            MethodArgumentTypeMismatchException.class
+    )
+    public ResponseEntity&lt;ApiErrorResponse&gt; invalidId() {
+
+<span class="fc" id="L67">        return error(400, &quot;INVALID_ID&quot;);</span>
+    }
+
+    // Malformed JSON or invalid JSON types
+    @ExceptionHandler(
+            HttpMessageNotReadableException.class
+    )
+    public ResponseEntity&lt;ApiErrorResponse&gt; unreadable() {
+
+<span class="fc" id="L76">        return error(400, &quot;INVALID_BODY&quot;);</span>
+    }
+
+    // Course not found
+    @ExceptionHandler(
+            CourseNotFoundException.class
+    )
+    public ResponseEntity&lt;ApiErrorResponse&gt; missing() {
+
+<span class="fc" id="L85">        return error(404, &quot;COURSE_NOT_FOUND&quot;);</span>
+    }
+
+    // Duplicate course detected by service
+    @ExceptionHandler(
+            DuplicateCourseCodeException.class
+    )
+    public ResponseEntity&lt;ApiErrorResponse&gt; duplicate() {
+
+<span class="fc" id="L94">        return error(409, &quot;DUPLICATE_CODE&quot;);</span>
+    }
+
+    // Invalid course status transition
+    @ExceptionHandler(
+            InvalidCourseStatusException.class
+    )
+    public ResponseEntity&lt;ApiErrorResponse&gt; invalidStatus() {
+
+<span class="fc" id="L103">        return error(409, &quot;INVALID_STATUS&quot;);</span>
+    }
+
+    // Optimistic locking conflict
+    @ExceptionHandler(
+            OptimisticLockingFailureException.class
+    )
+    public ResponseEntity&lt;ApiErrorResponse&gt; stale() {
+
+<span class="fc" id="L112">        return error(409, &quot;VERSION_CONFLICT&quot;);</span>
+    }
+
+    // Database uniqueness conflict
+    @ExceptionHandler(
+            DataIntegrityViolationException.class
+    )
+    public ResponseEntity&lt;ApiErrorResponse&gt; integrity(
+            DataIntegrityViolationException ex
+    ) {
+
+<span class="pc bpc" id="L123" title="1 of 2 branches missed.">        if (ex instanceof DuplicateKeyException ||</span>
+
+<span class="pc bpc" id="L125" title="1 of 2 branches missed.">                (ex.getMostSpecificCause()</span>
+<span class="fc" id="L126">                        instanceof SQLException sql</span>
+
+<span class="pc bpc" id="L128" title="1 of 2 branches missed.">                        &amp;&amp; &quot;23505&quot;.equals(</span>
+<span class="fc" id="L129">                                sql.getSQLState()</span>
+                        ))) {
+
+<span class="fc" id="L132">            return error(409, &quot;UNIQUE_CONFLICT&quot;);</span>
+        }
+
+        // Preserve unrelated database failures
+<span class="nc" id="L136">        throw ex;</span>
+    }
+
+    // Standardized error response
+    private ResponseEntity&lt;ApiErrorResponse&gt; error(
+            int status,
+            String code
+    ) {
+
+<span class="fc" id="L145">        ApiErrorResponse response =</span>
+                new ApiErrorResponse(
+                        status,
+                        code,
+<span class="fc" id="L149">                        List.of()</span>
+                );
+
+<span class="fc" id="L152">        return ResponseEntity</span>
+<span class="fc" id="L153">                .status(status)</span>
+<span class="fc" id="L154">                .body(response);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

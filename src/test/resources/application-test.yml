@@ -1,0 +1,30 @@
+spring:
+
+  application:
+    name: trust-qa-test
+
+  datasource:
+    url: jdbc:h2:mem:trustqa_test
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+
+  jpa:
+    open-in-view: false
+
+    hibernate:
+      ddl-auto: create-drop
+
+    show-sql: false
+
+  h2:
+    console:
+      enabled: false
+
+server:
+  port: 0
+
+logging:
+  level:
+    root: WARN
+    qa: INFO

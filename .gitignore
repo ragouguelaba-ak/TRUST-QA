@@ -1,0 +1,53 @@
+# Maven
+target/
+*.class
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Visual Studio Code
+.vscode/
+
+# Eclipse
+.settings/
+.classpath
+.project
+
+# Operating systems
+.DS_Store
+Thumbs.db
+
+# Environment configuration
+.env
+.env.*
+!.env.example
+
+# Application logs
+*.log
+logs/
+
+# Allure reporting
+allure-results/
+allure-report/
+.allure/
+
+# JaCoCo
+jacoco.exec
+*.exec
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Node.js
+node_modules/
+
+# Temporary files
+*.tmp
+*.swp
+
+# Local H2 databases
+*.mv.db
+*.trace.db

@@ -1,1 +1,15 @@
 /home/kodis/Projects/TRUST-QA/src/main/java/qa/Quiz.java
+/home/kodis/Projects/TRUST-QA/src/main/java/qa/TrustQaApplication.java
+/home/kodis/Projects/TRUST-QA/src/main/java/qa/course/controller/CourseController.java
+/home/kodis/Projects/TRUST-QA/src/main/java/qa/course/dto/CourseRequest.java
+/home/kodis/Projects/TRUST-QA/src/main/java/qa/course/dto/CourseResponse.java
+/home/kodis/Projects/TRUST-QA/src/main/java/qa/course/dto/StrictMinutes.java
+/home/kodis/Projects/TRUST-QA/src/main/java/qa/course/entity/Course.java
+/home/kodis/Projects/TRUST-QA/src/main/java/qa/course/enums/CourseStatus.java
+/home/kodis/Projects/TRUST-QA/src/main/java/qa/course/exception/ApiErrorResponse.java
+/home/kodis/Projects/TRUST-QA/src/main/java/qa/course/exception/CourseNotFoundException.java
+/home/kodis/Projects/TRUST-QA/src/main/java/qa/course/exception/DuplicateCourseCodeException.java
+/home/kodis/Projects/TRUST-QA/src/main/java/qa/course/exception/GlobalExceptionHandler.java
+/home/kodis/Projects/TRUST-QA/src/main/java/qa/course/exception/InvalidCourseStatusException.java
+/home/kodis/Projects/TRUST-QA/src/main/java/qa/course/repository/CourseRepository.java
+/home/kodis/Projects/TRUST-QA/src/main/java/qa/course/service/CourseService.java
