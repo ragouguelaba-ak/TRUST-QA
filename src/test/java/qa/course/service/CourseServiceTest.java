@@ -14,10 +14,19 @@ import qa.course.entity.Course;
 import qa.course.enums.CourseStatus;
 import qa.course.exception.*;
 import qa.course.repository.CourseRepository;
+
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Story;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
+
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 import static qa.course.enums.CourseStatus.*;
 
+@Epic("Course Management")
+@Feature("Service Layer")
 @ExtendWith(MockitoExtension.class)
 class CourseServiceTest {
     @Mock CourseRepository repository;
@@ -39,6 +48,8 @@ class CourseServiceTest {
     }
 
     @Test
+    @Story("Create a driving course")
+    @Severity(SeverityLevel.CRITICAL)
     void checksCodeBeforeSavingDraft() {
         when(repository.existsByCode("DRV-001")).thenReturn(false);
         allowWrite();
@@ -58,6 +69,8 @@ class CourseServiceTest {
     }
 
     @Test
+    @Story("Create a driving course")
+    @Severity(SeverityLevel.CRITICAL)
     void stripsSpacesBeforeCheckingDuplicate() {
         when(repository.existsByCode("DRV-001")).thenReturn(true);
         var input = new CourseRequest(" DRV-001 ", "Signs", null, 30);
@@ -66,6 +79,8 @@ class CourseServiceTest {
     }
 
     @Test
+    @Story("Create a driving course")
+    @Severity(SeverityLevel.CRITICAL)
     void usesResultReturnedByPersistence() {
         Course persisted = mock(Course.class);
         when(persisted.getId()).thenReturn(id);
@@ -77,6 +92,8 @@ class CourseServiceTest {
     }
 
     @Test
+    @Story("Create a driving course")
+    @Severity(SeverityLevel.CRITICAL)
     void propagatesWriteFailure() {
         var failure = new DataAccessResourceFailureException("offline");
         when(repository.saveAndFlush(any())).thenThrow(failure);
@@ -86,6 +103,8 @@ class CourseServiceTest {
     }
 
     @Test
+    @Story("Create a driving course")
+    @Severity(SeverityLevel.CRITICAL)
     void failedLookupPreventsInsert() {
         when(repository.existsByCode("DRV-001"))
                 .thenThrow(new DataAccessResourceFailureException("offline"));
@@ -123,12 +142,16 @@ class CourseServiceTest {
     }
 
     @Test
+    @Story("Create a driving course")
+    @Severity(SeverityLevel.CRITICAL)
     void emptyCatalogReturnsEmptyList() {
         when(repository.findAll()).thenReturn(List.of());
         assertTrue(service.findAll().isEmpty());
     }
 
     @Test
+    @Story("Map All Courses")
+    @Severity(SeverityLevel.CRITICAL)
     void mapsAllCourses() {
         when(repository.findAll()).thenReturn(List.of(
                 new Course("A", "Signs", null, 10), new Course("B", "Rules", null, 20)));
@@ -136,6 +159,8 @@ class CourseServiceTest {
     }
 
     @Test
+    @Story("Requests Published Only")
+    @Severity(SeverityLevel.CRITICAL)
     void requestsPublishedOnly() {
         Course course = new Course("A", "Rules", null, 10);
         course.setStatus(PUBLISHED);
@@ -159,6 +184,8 @@ class CourseServiceTest {
     }
 
     @Test
+    @Story("Check New Code Before Changing it.")
+    @Severity(SeverityLevel.CRITICAL)
     void checksNewCodeBeforeChangingIt() {
         existing(DRAFT);
         allowWrite();
@@ -168,6 +195,8 @@ class CourseServiceTest {
     }
 
     @Test
+    @Story("Create a driving course")
+    @Severity(SeverityLevel.CRITICAL)
     void duplicateUpdateLeavesEntityUntouched() {
         Course course = existing(DRAFT);
         when(repository.existsByCode("B")).thenReturn(true);
@@ -179,6 +208,8 @@ class CourseServiceTest {
     }
 
     @Test
+    @Story("Create a driving course")
+    @Severity(SeverityLevel.CRITICAL)
     void cannotEditArchive() {
         Course course = existing(ARCHIVED);
         assertThrows(InvalidCourseStatusException.class, () -> service.update(id, request));
@@ -187,6 +218,8 @@ class CourseServiceTest {
     }
 
     @Test
+    @Story("Create a driving course")
+    @Severity(SeverityLevel.CRITICAL)
     void publishesDraft() {
         Course course = existing(DRAFT);
         allowWrite();
@@ -213,6 +246,8 @@ class CourseServiceTest {
     }
 
     @Test
+    @Story("Create a driving course")
+    @Severity(SeverityLevel.CRITICAL)
     void rejectsRepeatedArchive() {
         existing(ARCHIVED);
         assertThrows(InvalidCourseStatusException.class, () -> service.archive(id));

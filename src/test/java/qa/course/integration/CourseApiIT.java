@@ -18,9 +18,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import org.springframework.beans.factory.annotation.Autowired;
-
 import org.springframework.boot.test.context.SpringBootTest;
-
 import org.springframework.boot.test.web.server.LocalServerPort;
 
 import org.springframework.dao.OptimisticLockingFailureException;
@@ -29,6 +27,12 @@ import org.springframework.test.context.ActiveProfiles;
 
 import qa.course.entity.Course;
 import qa.course.repository.CourseRepository;
+
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Story;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
 
 import javax.sql.DataSource;
 
@@ -47,8 +51,10 @@ import static io.restassured.RestAssured.given;
 import static io.restassured.http.ContentType.JSON;
 
 import static org.hamcrest.Matchers.*;
-
 import static org.junit.jupiter.api.Assertions.*;
+
+@Epic("Course Management")
+@Feature("End-to-End Integration")
 
 @SpringBootTest(
 
@@ -221,6 +227,8 @@ class CourseApiIT {
     // ==================================================
 
     @Test
+    @Story("Complete driving course lifecycle")
+    @Severity(SeverityLevel.CRITICAL)
     void lifecycle() {
 
         var data = CourseData.fresh();
@@ -446,6 +454,8 @@ class CourseApiIT {
     // ==================================================
 
     @Test
+    @Story("Protect against stale database updates")
+    @Severity(SeverityLevel.BLOCKER)
     void staleWrite() {
 
         var data = CourseData.fresh();
@@ -730,6 +740,8 @@ class CourseApiIT {
     // ==================================================
 
     @Test
+    @Story("Prevent concurrent duplicate creation")
+    @Severity(SeverityLevel.BLOCKER)
     void competingCreates() throws Exception {
 
         var data = Map.copyOf(

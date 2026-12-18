@@ -25,6 +25,9 @@ import qa.course.enums.CourseStatus;
 
 import qa.course.service.CourseService;
 
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+
 import java.sql.SQLException;
 
 import java.util.HashMap;
@@ -43,6 +46,8 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
+@Epic("Course Management")
+@Feature("REST API Controller")
 @WebMvcTest(CourseController.class)
 class CourseValidationTest {
 

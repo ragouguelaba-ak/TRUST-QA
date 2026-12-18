@@ -15,11 +15,16 @@ import org.springframework.test.context.ActiveProfiles;
 import qa.course.entity.Course;
 import qa.course.enums.CourseStatus;
 
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+
 import java.util.List;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.*;
 
+@Epic("Course Management")
+@Feature("Database Persistence")
 @DataJpaTest(showSql = false)
 @ActiveProfiles("test")
 class CourseRepositoryTest {

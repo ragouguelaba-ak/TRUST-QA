@@ -20,6 +20,9 @@ import qa.course.enums.CourseStatus;
 import qa.course.exception.*;
 import qa.course.service.CourseService;
 
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+
 import java.util.*;
 
 import static org.mockito.Mockito.*;
@@ -30,6 +33,8 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
+@Epic("Course Management")
+@Feature("REST API Controller")
 @WebMvcTest(CourseController.class)
 class CourseControllerTest {
 

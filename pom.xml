@@ -8,7 +8,7 @@
 
     <modelVersion>4.0.0</modelVersion>
 
-    <!-- Spring Boot dependency management -->
+    <!-- Spring Boot Parent -->
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
@@ -24,19 +24,38 @@
     <name>TRUST-QA</name>
 
     <description>
-        Software Development Engineer in Test Automation Framework
+        Automated Software Quality Engineering Framework
     </description>
 
     <!-- Project properties -->
     <properties>
+
         <java.version>21</java.version>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <project.build.sourceEncoding>
+            UTF-8
+        </project.build.sourceEncoding>
+
         <jacoco.version>0.8.13</jacoco.version>
+
+        <allure.version>2.29.1</allure.version>
+
+        <surefire.version>3.5.4</surefire.version>
+
+        <failsafe.version>3.5.4</failsafe.version>
+
+        <coverage.line.minimum>0.80</coverage.line.minimum>
+
+        <coverage.branch.minimum>0.75</coverage.branch.minimum>
+
+        <argLine></argLine>
+
     </properties>
 
+    <!-- Application dependencies -->
     <dependencies>
 
-        <!-- Spring Boot Web -->
+        <!-- Spring Web -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
@@ -54,14 +73,14 @@
             <artifactId>spring-boot-starter-validation</artifactId>
         </dependency>
 
-        <!-- H2 In-Memory Database -->
+        <!-- H2 Database -->
         <dependency>
             <groupId>com.h2database</groupId>
             <artifactId>h2</artifactId>
             <scope>runtime</scope>
         </dependency>
 
-        <!-- Spring Boot Testing Framework -->
+        <!-- Spring Boot Testing -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
@@ -75,90 +94,60 @@
             <scope>test</scope>
         </dependency>
 
+        <!-- Mockito Core -->
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-core</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Allure JUnit 5 -->
+        <dependency>
+            <groupId>io.qameta.allure</groupId>
+            <artifactId>allure-junit5</artifactId>
+            <version>${allure.version}</version>
+            <scope>test</scope>
+        </dependency>
+
     </dependencies>
 
     <build>
 
         <plugins>
 
-            <!-- Spring Boot Maven Plugin -->
+            <!-- Spring Boot -->
             <plugin>
+
                 <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-maven-plugin</artifactId>
+
+                <artifactId>
+                    spring-boot-maven-plugin
+                </artifactId>
+
             </plugin>
 
-            <!-- Maven Surefire -->
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-surefire-plugin</artifactId>
-            </plugin>
-
-            <!-- Maven Failsafe Integration Testing -->
-<plugin>
-
-    <groupId>org.apache.maven.plugins</groupId>
-
-    <artifactId>maven-failsafe-plugin</artifactId>
-
-    <version>3.5.4</version>
-
-    <configuration>
-
-        <includes>
-            <include>**/*IT.java</include>
-        </includes>
-
-        <classesDirectory>
-            ${project.build.outputDirectory}
-        </classesDirectory>
-
-        <failIfNoTests>true</failIfNoTests>
-
-        <systemPropertyVariables>
-            <spring.profiles.active>
-                test
-            </spring.profiles.active>
-        </systemPropertyVariables>
-
-    </configuration>
-
-    <executions>
-
-        <execution>
-
-            <id>integration-tests</id>
-
-            <goals>
-                <goal>integration-test</goal>
-                <goal>verify</goal>
-            </goals>
-
-        </execution>
-
-    </executions>
-
-</plugin>
-
-            <!-- JaCoCo Code Coverage -->
+            <!-- JaCoCo Coverage -->
             <plugin>
 
                 <groupId>org.jacoco</groupId>
+
                 <artifactId>jacoco-maven-plugin</artifactId>
+
                 <version>${jacoco.version}</version>
 
                 <configuration>
 
-    <append>true</append>
+                    <append>true</append>
 
-    <destFile>
-        ${project.build.directory}/jacoco.exec
-    </destFile>
+                    <destFile>
+                        ${project.build.directory}/jacoco.exec
+                    </destFile>
 
-</configuration>
+                </configuration>
 
                 <executions>
 
-                    <!-- Collect coverage during test execution -->
+                    <!-- Prepare coverage agent -->
                     <execution>
 
                         <id>prepare-agent</id>
@@ -169,7 +158,7 @@
 
                     </execution>
 
-                    <!-- Generate coverage report -->
+                    <!-- Generate HTML, XML and CSV -->
                     <execution>
 
                         <id>generate-report</id>
@@ -180,9 +169,150 @@
                             <goal>report</goal>
                         </goals>
 
+                        <configuration>
+
+                            <formats>
+                                <format>HTML</format>
+                                <format>XML</format>
+                                <format>CSV</format>
+                            </formats>
+
+                        </configuration>
+
+                    </execution>
+
+                    <!-- Enforce coverage requirements -->
+                    <execution>
+
+                        <id>coverage-quality-gate</id>
+
+                        <phase>verify</phase>
+
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+
+                        <configuration>
+
+                            <haltOnFailure>true</haltOnFailure>
+
+                            <rules>
+
+                                <rule>
+
+                                    <element>BUNDLE</element>
+
+                                    <limits>
+
+                                        <!-- Minimum line coverage -->
+                                        <limit>
+
+                                            <counter>LINE</counter>
+
+                                            <value>COVEREDRATIO</value>
+
+                                            <minimum>
+                                                ${coverage.line.minimum}
+                                            </minimum>
+
+                                        </limit>
+
+                                        <!-- Minimum branch coverage -->
+                                        <limit>
+
+                                            <counter>BRANCH</counter>
+
+                                            <value>COVEREDRATIO</value>
+
+                                            <minimum>
+                                                ${coverage.branch.minimum}
+                                            </minimum>
+
+                                        </limit>
+
+                                    </limits>
+
+                                </rule>
+
+                            </rules>
+
+                        </configuration>
+
                     </execution>
 
                 </executions>
+
+            </plugin>
+
+            <!-- Maven Surefire -->
+            <plugin>
+
+                <groupId>org.apache.maven.plugins</groupId>
+
+                <artifactId>maven-surefire-plugin</artifactId>
+
+                <version>${surefire.version}</version>
+
+                <configuration>
+
+                    <failIfNoTests>true</failIfNoTests>
+
+                    <argLine>
+                        @{argLine}
+                        "-javaagent:${settings.localRepository}/org/mockito/mockito-core/${mockito.version}/mockito-core-${mockito.version}.jar"
+                    </argLine>
+
+                    <systemPropertyVariables>
+
+                        <allure.results.directory>
+                            ${project.build.directory}/allure-results
+                        </allure.results.directory>
+
+                    </systemPropertyVariables>
+
+                </configuration>
+
+            </plugin>
+
+            <!-- Maven Failsafe -->
+            <plugin>
+
+                <groupId>org.apache.maven.plugins</groupId>
+
+                <artifactId>maven-failsafe-plugin</artifactId>
+
+                <version>${failsafe.version}</version>
+
+                <configuration>
+
+                    <includes>
+                        <include>**/*IT.java</include>
+                    </includes>
+
+                    <classesDirectory>
+                        ${project.build.outputDirectory}
+                    </classesDirectory>
+
+                    <failIfNoTests>true</failIfNoTests>
+
+                    <argLine>
+                        @{argLine}
+                        "-javaagent:${settings.localRepository}/org/mockito/mockito-core/${mockito.version}/mockito-core-${mockito.version}.jar"
+                    </argLine>
+
+                    <systemPropertyVariables>
+
+                        <spring.profiles.active>
+                            test
+                        </spring.profiles.active>
+
+                        <allure.results.directory>
+                            ${project.build.directory}/allure-results
+                        </allure.results.directory>
+
+                    </systemPropertyVariables>
+
+                </configuration>
 
             </plugin>
 
