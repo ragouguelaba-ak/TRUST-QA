@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CourseService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TRUST-QA</a> &gt; <a href="index.source.html" class="el_package">qa.course.service</a> &gt; <span class="el_source">CourseService.java</span></div><h1>CourseService.java</h1><pre class="source lang-java linenums">package qa.course.service;
+
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.validation.annotation.Validated;
+
+import qa.course.dto.CourseRequest;
+import qa.course.dto.CourseResponse;
+import qa.course.entity.Course;
+import qa.course.enums.CourseStatus;
+import qa.course.exception.*;
+import qa.course.repository.CourseRepository;
+
+import java.util.List;
+import java.util.UUID;
+
+@Service
+@Validated
+@Transactional(readOnly = true)
+public class CourseService {
+
+    private final CourseRepository repository;
+
+<span class="fc" id="L27">    public CourseService(CourseRepository repository) {</span>
+<span class="fc" id="L28">        this.repository = repository;</span>
+<span class="fc" id="L29">    }</span>
+
+    // Create a course
+    @Transactional
+    public CourseResponse create(
+            @NotNull @Valid CourseRequest request
+    ) {
+
+<span class="fc" id="L37">        checkAvailable(request.code());</span>
+
+<span class="fc" id="L39">        Course course = new Course(</span>
+<span class="fc" id="L40">                request.code(),</span>
+<span class="fc" id="L41">                request.title(),</span>
+<span class="fc" id="L42">                request.description(),</span>
+<span class="fc" id="L43">                request.durationMinutes()</span>
+        );
+
+<span class="fc" id="L46">        return persist(course);</span>
+    }
+
+    // Retrieve a course by ID
+    public CourseResponse findById(UUID id) {
+
+<span class="fc" id="L52">        return CourseResponse.from(</span>
+<span class="fc" id="L53">                requireCourse(id)</span>
+        );
+    }
+
+    // Retrieve all courses
+    public List&lt;CourseResponse&gt; findAll() {
+
+<span class="fc" id="L60">        return repository.findAll()</span>
+<span class="fc" id="L61">                .stream()</span>
+<span class="fc" id="L62">                .map(CourseResponse::from)</span>
+<span class="fc" id="L63">                .toList();</span>
+    }
+
+    // Retrieve published courses
+    public List&lt;CourseResponse&gt; findPublished() {
+
+<span class="fc" id="L69">        return repository</span>
+<span class="fc" id="L70">                .findByStatus(CourseStatus.PUBLISHED)</span>
+<span class="fc" id="L71">                .stream()</span>
+<span class="fc" id="L72">                .map(CourseResponse::from)</span>
+<span class="fc" id="L73">                .toList();</span>
+    }
+
+    // Update a course
+    @Transactional
+    public CourseResponse update(
+            UUID id,
+            @NotNull @Valid CourseRequest request
+    ) {
+
+<span class="fc" id="L83">        Course course = requireCourse(id);</span>
+
+<span class="fc" id="L85">        requireActive(course, &quot;edit&quot;);</span>
+
+<span class="fc bfc" id="L87" title="All 2 branches covered.">        if (!course.getCode().equals(request.code())) {</span>
+
+<span class="fc" id="L89">            checkAvailable(request.code());</span>
+        }
+
+<span class="fc" id="L92">        course.setCode(request.code());</span>
+<span class="fc" id="L93">        course.setTitle(request.title());</span>
+<span class="fc" id="L94">        course.setDescription(request.description());</span>
+<span class="fc" id="L95">        course.setDurationMinutes(</span>
+<span class="fc" id="L96">                request.durationMinutes()</span>
+        );
+
+<span class="fc" id="L99">        return persist(course);</span>
+    }
+
+    // Publish a course
+    @Transactional
+    public CourseResponse publish(UUID id) {
+
+<span class="fc" id="L106">        Course course = requireCourse(id);</span>
+
+<span class="fc bfc" id="L108" title="All 2 branches covered.">        if (course.getStatus() != CourseStatus.DRAFT) {</span>
+
+<span class="fc" id="L110">            throw new InvalidCourseStatusException(</span>
+<span class="fc" id="L111">                    &quot;Cannot publish &quot; + course.getStatus()</span>
+            );
+        }
+
+<span class="fc" id="L115">        course.setStatus(CourseStatus.PUBLISHED);</span>
+
+<span class="fc" id="L117">        return persist(course);</span>
+    }
+
+    // Archive a course
+    @Transactional
+    public CourseResponse archive(UUID id) {
+
+<span class="fc" id="L124">        Course course = requireCourse(id);</span>
+
+<span class="fc" id="L126">        requireActive(course, &quot;archive&quot;);</span>
+
+<span class="fc" id="L128">        course.setStatus(CourseStatus.ARCHIVED);</span>
+
+<span class="fc" id="L130">        return persist(course);</span>
+    }
+
+    // Check whether a course can be modified
+    private void requireActive(
+            Course course,
+            String action
+    ) {
+
+<span class="fc bfc" id="L139" title="All 2 branches covered.">        if (course.getStatus() == CourseStatus.ARCHIVED) {</span>
+
+<span class="fc" id="L141">            throw new InvalidCourseStatusException(</span>
+                    &quot;Cannot &quot; + action + &quot; an archived course&quot;
+            );
+        }
+<span class="fc" id="L145">    }</span>
+
+    // Retrieve an existing course
+    private Course requireCourse(UUID id) {
+
+<span class="fc" id="L150">        return repository.findById(id)</span>
+<span class="fc" id="L151">                .orElseThrow(() -&gt;</span>
+<span class="fc" id="L152">                        new CourseNotFoundException(id)</span>
+                );
+    }
+
+    // Check course code availability
+    private void checkAvailable(String code) {
+
+<span class="fc bfc" id="L159" title="All 2 branches covered.">        if (repository.existsByCode(code)) {</span>
+
+<span class="fc" id="L161">            throw new DuplicateCourseCodeException(code);</span>
+        }
+<span class="fc" id="L163">    }</span>
+
+    // Save and convert to response DTO
+    private CourseResponse persist(Course course) {
+
+<span class="fc" id="L168">        return CourseResponse.from(</span>
+<span class="fc" id="L169">                repository.saveAndFlush(course)</span>
+        );
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

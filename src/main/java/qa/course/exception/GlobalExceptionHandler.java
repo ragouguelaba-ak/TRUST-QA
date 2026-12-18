@@ -1,5 +1,9 @@
 package qa.course.exception;
 
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.DuplicateKeyException;
+import org.springframework.dao.OptimisticLockingFailureException;
+
 import org.springframework.http.ResponseEntity;
 
 import org.springframework.http.converter
@@ -8,12 +12,15 @@ import org.springframework.http.converter
 import org.springframework.web.bind
         .MethodArgumentNotValidException;
 
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import org.springframework.web.method.annotation
         .MethodArgumentTypeMismatchException;
 
 import qa.course.controller.CourseController;
+
+import java.sql.SQLException;
 
 import java.util.List;
 
@@ -22,7 +29,7 @@ import java.util.List;
 )
 public class GlobalExceptionHandler {
 
-    // Handle invalid request fields
+    // Invalid request fields
     @ExceptionHandler(
             MethodArgumentNotValidException.class
     )
@@ -51,7 +58,7 @@ public class GlobalExceptionHandler {
                 .body(response);
     }
 
-    // Handle invalid UUID
+    // Invalid UUID
     @ExceptionHandler(
             MethodArgumentTypeMismatchException.class
     )
@@ -60,7 +67,7 @@ public class GlobalExceptionHandler {
         return error(400, "INVALID_ID");
     }
 
-    // Handle malformed JSON
+    // Malformed JSON or invalid JSON types
     @ExceptionHandler(
             HttpMessageNotReadableException.class
     )
@@ -69,7 +76,7 @@ public class GlobalExceptionHandler {
         return error(400, "INVALID_BODY");
     }
 
-    // Handle missing courses
+    // Course not found
     @ExceptionHandler(
             CourseNotFoundException.class
     )
@@ -78,7 +85,7 @@ public class GlobalExceptionHandler {
         return error(404, "COURSE_NOT_FOUND");
     }
 
-    // Handle duplicate course codes
+    // Duplicate course detected by service
     @ExceptionHandler(
             DuplicateCourseCodeException.class
     )
@@ -87,7 +94,7 @@ public class GlobalExceptionHandler {
         return error(409, "DUPLICATE_CODE");
     }
 
-    // Handle invalid status transitions
+    // Invalid course status transition
     @ExceptionHandler(
             InvalidCourseStatusException.class
     )
@@ -96,7 +103,40 @@ public class GlobalExceptionHandler {
         return error(409, "INVALID_STATUS");
     }
 
-    // Create a standardized error response
+    // Optimistic locking conflict
+    @ExceptionHandler(
+            OptimisticLockingFailureException.class
+    )
+    public ResponseEntity<ApiErrorResponse> stale() {
+
+        return error(409, "VERSION_CONFLICT");
+    }
+
+    // Database uniqueness conflict
+    @ExceptionHandler(
+            DataIntegrityViolationException.class
+    )
+    public ResponseEntity<ApiErrorResponse> integrity(
+            DataIntegrityViolationException ex
+    ) {
+
+        if (ex instanceof DuplicateKeyException ||
+
+                (ex.getMostSpecificCause()
+                        instanceof SQLException sql
+
+                        && "23505".equals(
+                                sql.getSQLState()
+                        ))) {
+
+            return error(409, "UNIQUE_CONFLICT");
+        }
+
+        // Preserve unrelated database failures
+        throw ex;
+    }
+
+    // Standardized error response
     private ResponseEntity<ApiErrorResponse> error(
             int status,
             String code

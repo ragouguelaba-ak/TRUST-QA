@@ -1,3 +1,12 @@
+/home/kodis/Projects/TRUST-QA/src/test/java/qa/DatabaseIntegrationTest.java
+/home/kodis/Projects/TRUST-QA/src/test/java/qa/MockMvcIntegrationTest.java
+/home/kodis/Projects/TRUST-QA/src/test/java/qa/MockitoIntegrationTest.java
 /home/kodis/Projects/TRUST-QA/src/test/java/qa/QuizApiTest.java
 /home/kodis/Projects/TRUST-QA/src/test/java/qa/QuizServer.java
 /home/kodis/Projects/TRUST-QA/src/test/java/qa/QuizTest.java
+/home/kodis/Projects/TRUST-QA/src/test/java/qa/TrustQaApplicationTest.java
+/home/kodis/Projects/TRUST-QA/src/test/java/qa/course/controller/CourseControllerTest.java
+/home/kodis/Projects/TRUST-QA/src/test/java/qa/course/controller/CourseValidationTest.java
+/home/kodis/Projects/TRUST-QA/src/test/java/qa/course/entity/CourseTest.java
+/home/kodis/Projects/TRUST-QA/src/test/java/qa/course/repository/CourseRepositoryTest.java
+/home/kodis/Projects/TRUST-QA/src/test/java/qa/course/service/CourseServiceTest.java

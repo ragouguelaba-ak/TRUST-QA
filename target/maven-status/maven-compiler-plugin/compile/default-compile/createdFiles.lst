@@ -1,1 +1,15 @@
 qa/Quiz.class
+qa/course/exception/GlobalExceptionHandler.class
+qa/course/exception/CourseNotFoundException.class
+qa/course/exception/InvalidCourseStatusException.class
+qa/course/entity/Course.class
+qa/TrustQaApplication.class
+qa/course/dto/CourseRequest.class
+qa/course/service/CourseService.class
+qa/course/dto/CourseResponse.class
+qa/course/dto/StrictMinutes.class
+qa/course/exception/ApiErrorResponse.class
+qa/course/enums/CourseStatus.class
+qa/course/exception/DuplicateCourseCodeException.class
+qa/course/controller/CourseController.class
+qa/course/repository/CourseRepository.class
