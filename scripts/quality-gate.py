@@ -38,6 +38,7 @@ expected = {
         "qa.course.integration.CourseApiIT": 28,
         "qa.course.integration.PostgresContainerIT": 15,
         "qa.course.integration.CourseRepositoryPostgresIT": 25,
+        "qa.course.integration.CoursePostgresApiIT": 30,
     }
 
 }
