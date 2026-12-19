@@ -35,9 +35,10 @@ expected = {
     },
 
     "failsafe": {
-
-        "qa.course.integration.CourseApiIT": 28
+        "qa.course.integration.CourseApiIT": 28,
+        "qa.course.integration.PostgresContainerIT": 15,
     }
+
 }
 
 

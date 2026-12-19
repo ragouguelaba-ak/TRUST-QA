@@ -51,3 +51,18 @@ node_modules/
 # Local H2 databases
 *.mv.db
 *.trace.db
+
+# Local environment configuration
+.env
+.env.*
+!.env.example
+
+# PostgreSQL local files
+*.dump
+*.backup
+
+# Local database directories
+postgres-data/
+
+# Docker overrides
+compose.override.yaml

@@ -84,6 +84,14 @@ jobs:
           python3 --version
           node --version
           npm --version
+      
+      - name: Verify Docker availability
+        run: |
+          docker version
+          docker info
+          
+      - name: Prepare PostgreSQL image
+        run: docker pull postgres:17
 
       # ---------------------------------------
       # Maven build

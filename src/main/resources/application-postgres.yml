@@ -1,0 +1,109 @@
+spring:
+
+  application:
+    name: trust-qa-postgres
+
+  datasource:
+
+    url: jdbc:postgresql://127.0.0.1:${POSTGRES_PORT:5436}/${POSTGRES_DB:trustqa}
+
+    username: ${APP_DB_USER:trustqa_app}
+
+    password: ${APP_DB_PASSWORD}
+
+    driver-class-name: org.postgresql.Driver
+
+    hikari:
+
+      pool-name: TrustQaPostgresPool
+
+      maximum-pool-size: 10
+
+      minimum-idle: 2
+
+      connection-timeout: 30000
+
+      idle-timeout: 600000
+
+      max-lifetime: 1800000
+
+
+  flyway:
+
+    enabled: true
+
+    url: ${spring.datasource.url}
+
+    user: ${MIGRATION_DB_USER:trustqa_migrator}
+
+    password: ${MIGRATION_DB_PASSWORD}
+
+    locations: classpath:db/migration
+
+    default-schema: trustqa
+
+    schemas: trustqa
+
+    table: flyway_schema_history
+
+    create-schemas: false
+
+    baseline-on-migrate: false
+
+    validate-on-migrate: true
+
+    clean-disabled: true
+
+    fail-on-missing-locations: true
+
+
+  jpa:
+
+    open-in-view: false
+
+    show-sql: true
+
+    hibernate:
+
+      ddl-auto: validate
+
+    properties:
+
+      hibernate:
+
+        default_schema: trustqa
+
+        format_sql: true
+
+        jdbc:
+
+          time_zone: UTC
+
+
+  h2:
+
+    console:
+
+      enabled: false
+
+
+server:
+
+  address: 127.0.0.1
+
+  port: ${APP_PORT:8085}
+
+
+logging:
+
+  level:
+
+    root: INFO
+
+    qa: DEBUG
+
+    org.flywaydb: INFO
+
+    org.hibernate.SQL: DEBUG
+
+    com.zaxxer.hikari: INFO
