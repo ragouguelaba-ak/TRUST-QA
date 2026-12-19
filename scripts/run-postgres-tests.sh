@@ -47,6 +47,7 @@ echo "[4/5] Running PostgreSQL integration tests"
 TEST_CLASSES="PostgresContainerIT"
 TEST_CLASSES+=",CourseRepositoryPostgresIT"
 TEST_CLASSES+=",CoursePostgresApiIT"
+TEST_CLASSES+=",CourseConcurrencyIT"
 
 mvn -B --no-transfer-progress \
     clean test \
@@ -65,6 +66,7 @@ expected = {
     "qa.course.integration.PostgresContainerIT": 15,
     "qa.course.integration.CourseRepositoryPostgresIT": 25,
     "qa.course.integration.CoursePostgresApiIT": 30,
+    "qa.course.integration.CourseConcurrencyIT": 6,
 }
 
 directory = Path("target/surefire-reports")
