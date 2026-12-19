@@ -19,7 +19,7 @@
     <!-- Project information -->
     <groupId>dev.trustqa</groupId>
     <artifactId>trust-qa</artifactId>
-    <version>0.2.0-SNAPSHOT</version>
+    <version>0.3.0-SNAPSHOT</version>
 
     <name>TRUST-QA</name>
 
@@ -31,6 +31,8 @@
     <properties>
 
         <java.version>21</java.version>
+
+        <testcontainers.version>1.21.4</testcontainers.version>
 
         <project.build.sourceEncoding>
             UTF-8
@@ -80,6 +82,31 @@
             <scope>runtime</scope>
         </dependency>
 
+        <!-- PostgreSQL JDBC Driver -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Flyway Database Migration Engine -->
+<dependency>
+
+    <groupId>org.flywaydb</groupId>
+
+    <artifactId>flyway-core</artifactId>
+
+</dependency>
+
+<!-- Flyway PostgreSQL Support -->
+<dependency>
+
+    <groupId>org.flywaydb</groupId>
+
+    <artifactId>flyway-database-postgresql</artifactId>
+
+</dependency>
+
         <!-- Spring Boot Testing -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -108,6 +135,22 @@
             <version>${allure.version}</version>
             <scope>test</scope>
         </dependency>
+        
+        <!-- Testcontainers JUnit 5 integration -->
+<dependency>
+    <groupId>org.testcontainers</groupId>
+    <artifactId>junit-jupiter</artifactId>
+    <scope>test</scope>
+</dependency>
+
+<!-- PostgreSQL integration testing -->
+<dependency>
+    <groupId>org.testcontainers</groupId>
+    <artifactId>postgresql</artifactId>
+    <scope>test</scope>
+</dependency>
+
+
 
     </dependencies>
 
