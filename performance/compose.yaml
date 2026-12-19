@@ -1,0 +1,142 @@
+services:
+
+  # ====================================================
+  # PostgreSQL performance database
+  # ====================================================
+
+  db:
+
+    image: postgres:17
+
+    environment:
+      POSTGRES_DB: trustqa_perf
+      POSTGRES_PASSWORD: ${ADMIN_PW:?}
+
+      APP_PW: ${APP_PW:?}
+      MIG_PW: ${MIG_PW:?}
+
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/01.sql:ro
+
+    healthcheck:
+
+      test:
+        - CMD
+        - pg_isready
+        - -h
+        - 127.0.0.1
+        - -U
+        - postgres
+        - -d
+        - trustqa_perf
+
+      interval: 2s
+      timeout: 3s
+      retries: 40
+
+  # ====================================================
+  # Spring Boot application
+  # ====================================================
+
+  api:
+
+    image: eclipse-temurin:21-jre
+
+    depends_on:
+
+      db:
+        condition: service_healthy
+
+    volumes:
+      - ${APP_JAR:?}:/app.jar:ro
+
+    command:
+      - java
+      - -jar
+      - /app.jar
+      - --server.address=0.0.0.0
+      - --server.port=8085
+
+    environment:
+
+      SERVER_ADDRESS: "0.0.0.0"
+
+      SERVER_PORT: "8085"
+
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/trustqa_perf
+
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: org.postgresql.Driver
+
+      SPRING_DATASOURCE_USERNAME: trustqa_app
+
+      SPRING_DATASOURCE_PASSWORD: ${APP_PW:?}
+
+      SPRING_FLYWAY_ENABLED: "true"
+
+      SPRING_FLYWAY_URL: jdbc:postgresql://db:5432/trustqa_perf
+
+      SPRING_FLYWAY_USER: trustqa_migrator
+
+      SPRING_FLYWAY_PASSWORD: ${MIG_PW:?}
+
+      SPRING_FLYWAY_SCHEMAS: trustqa
+
+      SPRING_FLYWAY_DEFAULT_SCHEMA: trustqa
+
+      SPRING_FLYWAY_CLEAN_DISABLED: "true"
+
+      SPRING_JPA_HIBERNATE_DDL_AUTO: validate
+
+      SPRING_JPA_PROPERTIES_HIBERNATE_DEFAULT_SCHEMA: trustqa
+
+      SPRING_JPA_OPEN_IN_VIEW: "false"
+
+      SPRING_H2_CONSOLE_ENABLED: "false"
+
+  # ====================================================
+  # Application readiness verification
+  # ====================================================
+
+  ready:
+
+    image: curlimages/curl:8.12.1
+
+    command:
+      - -fsS
+      - --retry
+      - "60"
+      - --retry-all-errors
+      - --retry-delay
+      - "2"
+      - --max-time
+      - "5"
+      - http://api:8085/api/courses
+
+  # ====================================================
+  # Grafana k6
+  # ====================================================
+
+  k6:
+
+    image: grafana/k6:1.0.0
+
+    volumes:
+      - ./test.js:/test.js:ro
+      - ${OUT:?}:/reports
+
+    environment:
+
+      K6_WEB_DASHBOARD: "true"
+
+      K6_WEB_DASHBOARD_EXPORT: /reports/report.html
+
+      K6_WEB_DASHBOARD_PERIOD: 2s
+
+  # ====================================================
+  # End of services
+  # ====================================================
+
+networks:
+
+  default:
+    internal: true
