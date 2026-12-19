@@ -47,53 +47,74 @@ echo "[4/5] Running PostgreSQL integration tests"
 
 mvn -B --no-transfer-progress \
     clean test \
-    -Dtest=PostgresContainerIT \
+    -Dtest=PostgresContainerIT,CourseRepositoryPostgresIT \
     -Dsurefire.failIfNoSpecifiedTests=true \
     -DfailIfNoTests=true
 
 echo
-echo "[5/5] Verifying test execution"
+echo "[5/5] Verifying integration test reports"
 
 python3 - <<'PY'
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
-report = Path(
-    "target/surefire-reports/"
-    "TEST-qa.course.integration.PostgresContainerIT.xml"
-)
+expected = {
+    "qa.course.integration.PostgresContainerIT": 15,
+    "qa.course.integration.CourseRepositoryPostgresIT": 25,
+}
 
-if not report.exists():
-    raise SystemExit(
-        "ERROR: PostgreSQL test report was not generated."
-    )
+report_directory = Path("target/surefire-reports")
 
-root = ET.parse(report).getroot()
+total = 0
+problems = []
 
-tests = int(root.attrib["tests"])
-failures = int(root.attrib["failures"])
-errors = int(root.attrib["errors"])
-skipped = int(root.attrib["skipped"])
+for class_name, expected_count in expected.items():
 
-print(f"Tests    : {tests}")
-print(f"Failures : {failures}")
-print(f"Errors   : {errors}")
-print(f"Skipped  : {skipped}")
+    report = report_directory / f"TEST-{class_name}.xml"
 
-if tests != 15:
-    raise SystemExit(
-        f"ERROR: Expected 15 tests, received {tests}."
-    )
+    if not report.exists():
+        problems.append(f"Missing report: {class_name}")
+        continue
 
-if failures or errors or skipped:
-    raise SystemExit(
-        "ERROR: PostgreSQL quality checks failed."
-    )
+    root = ET.parse(report).getroot()
+
+    tests = int(root.attrib["tests"])
+    failures = int(root.attrib["failures"])
+    errors = int(root.attrib["errors"])
+    skipped = int(root.attrib["skipped"])
+
+    total += tests
+
+    print()
+    print(class_name)
+    print(f"  Tests    : {tests}")
+    print(f"  Failures : {failures}")
+    print(f"  Errors   : {errors}")
+    print(f"  Skipped  : {skipped}")
+
+    if tests != expected_count:
+        problems.append(
+            f"{class_name}: expected {expected_count}, got {tests}"
+        )
+
+    if failures or errors or skipped:
+        problems.append(
+            f"{class_name}: unsuccessful or skipped tests"
+        )
+
+print()
+print(f"Total PostgreSQL tests: {total}")
+
+if problems:
+    for problem in problems:
+        print(f"ERROR: {problem}")
+
+    raise SystemExit(1)
 
 print("All PostgreSQL integration tests passed.")
 PY
 
 echo
 echo "===================================================="
-echo "POSTGRESQL TEST VALIDATION SUCCESSFUL"
+echo "POSTGRESQL QUALITY VALIDATION SUCCESSFUL"
 echo "===================================================="
