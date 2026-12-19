@@ -1,0 +1,86 @@
+===========================================================================
+TRUST-QA SECURITY REMEDIATION COMPARISON
+===========================================================================
+Previous findings   : 52
+Current findings    : 26
+No longer reported  : 26
+New findings        : 0
+Remaining findings  : 26
+
+Previous blocking   : 32
+Current blocking    : 16
+Blocking reduction  : 50.00%
+
+====================================================================================================
+FINDINGS NO LONGER REPORTED
+====================================================================================================
+8.1     CVE-2026-54512          allure-java-commons -> pkg:maven/com.fasterxml.jackson.core/jackson-databind
+8.1     CVE-2026-54513          allure-java-commons -> pkg:maven/com.fasterxml.jackson.core/jackson-databind
+5.3     CVE-2026-54514          allure-java-commons -> pkg:maven/com.fasterxml.jackson.core/jackson-databind
+5.3     CVE-2026-54515          allure-java-commons -> pkg:maven/com.fasterxml.jackson.core/jackson-databind
+5.5     CVE-2024-25710          pkg:maven/org.apache.commons/commons-compress
+5.5     CVE-2024-26308          pkg:maven/org.apache.commons/commons-compress
+5.3     CVE-2025-48924          pkg:maven/org.apache.commons/commons-lang3
+6.1     CVE-2026-50229          pkg:maven/org.apache.tomcat.embed/tomcat-embed-core
+7.3     CVE-2026-53404          pkg:maven/org.apache.tomcat.embed/tomcat-embed-core
+9.1     CVE-2026-53434          pkg:maven/org.apache.tomcat.embed/tomcat-embed-core
+9.1     CVE-2026-55276          pkg:maven/org.apache.tomcat.embed/tomcat-embed-core
+6.5     CVE-2026-55955          pkg:maven/org.apache.tomcat.embed/tomcat-embed-core
+6.5     CVE-2026-55956          pkg:maven/org.apache.tomcat.embed/tomcat-embed-core
+9.1     CVE-2026-59083          pkg:maven/org.apache.tomcat.embed/tomcat-embed-core
+9.1     CVE-2026-59084          pkg:maven/org.apache.tomcat.embed/tomcat-embed-core
+9.1     CVE-2026-65182          pkg:maven/org.apache.tomcat.embed/tomcat-embed-core
+8.1     CVE-2026-65183          pkg:maven/org.apache.tomcat.embed/tomcat-embed-core
+9.8     CVE-2026-65637          pkg:maven/org.apache.tomcat.embed/tomcat-embed-core
+9.8     CVE-2026-65905          pkg:maven/org.apache.tomcat.embed/tomcat-embed-core
+7.5     CVE-2026-65927          pkg:maven/org.apache.tomcat.embed/tomcat-embed-core
+5.3     CVE-2026-66299          pkg:maven/org.apache.tomcat.embed/tomcat-embed-core
+8.1     CVE-2026-66422          pkg:maven/org.apache.tomcat.embed/tomcat-embed-core
+9.1     CVE-2026-68525          pkg:maven/org.apache.tomcat.embed/tomcat-embed-core
+8.1     CVE-2026-68569          pkg:maven/org.apache.tomcat.embed/tomcat-embed-core
+7.5     CVE-2026-68763          pkg:maven/org.apache.tomcat.embed/tomcat-embed-core
+6.8     CVE-2026-73180          pkg:maven/org.apache.tomcat.embed/tomcat-embed-core
+
+====================================================================================================
+NEW FINDINGS
+====================================================================================================
+None
+
+====================================================================================================
+REMAINING FINDINGS
+====================================================================================================
+5.3     CVE-2026-64607          docker-java-transport-zerodep -> pkg:maven/org.apache.httpcomponents.client5/httpclient5
+7.5     CVE-2026-54399          docker-java-transport-zerodep -> pkg:maven/org.apache.httpcomponents.core5/httpcore5
+7.5     CVE-2026-54428          docker-java-transport-zerodep -> pkg:maven/org.apache.httpcomponents.core5/httpcore5
+5.3     CVE-2026-54515          pkg:maven/com.fasterxml.jackson.core/jackson-databind
+7.5     CVE-2026-33166          pkg:maven/io.qameta.allure/allure-model
+6.3     CVE-2026-34477          pkg:maven/org.apache.logging.log4j/log4j-api
+7.5     CVE-2026-34479          pkg:maven/org.apache.logging.log4j/log4j-api
+6.3     CVE-2026-49844          pkg:maven/org.apache.logging.log4j/log4j-api
+6.5     CVE-2026-47834          pkg:maven/org.springframework.data/spring-data-jpa
+6.1     CVE-2026-47883          pkg:maven/org.springframework/spring-core
+9.8     CVE-2026-47884          pkg:maven/org.springframework/spring-core
+7.5     CVE-2026-47885          pkg:maven/org.springframework/spring-core
+7.5     CVE-2026-47886          pkg:maven/org.springframework/spring-core
+6.1     CVE-2026-47887          pkg:maven/org.springframework/spring-core
+7.5     CVE-2026-47888          pkg:maven/org.springframework/spring-core
+7.5     CVE-2026-47889          pkg:maven/org.springframework/spring-core
+9.8     CVE-2026-47890          pkg:maven/org.springframework/spring-core
+9.8     CVE-2026-47891          pkg:maven/org.springframework/spring-core
+9.8     CVE-2026-47892          pkg:maven/org.springframework/spring-core
+7.5     CVE-2026-47893          pkg:maven/org.springframework/spring-core
+4.3     CVE-2026-59280          pkg:maven/org.springframework/spring-core
+6.1     CVE-2026-59281          pkg:maven/org.springframework/spring-core
+7.5     CVE-2026-59282          pkg:maven/org.springframework/spring-core
+9.1     CVE-2026-59283          pkg:maven/org.springframework/spring-core
+9.8     CVE-2026-59313          pkg:maven/org.springframework/spring-core
+3.7     CVE-2026-59314          pkg:maven/org.springframework/spring-core
+
+====================================================================================================
+CHANGED CVSS SCORES
+====================================================================================================
+None
+
+====================================================================================================
+STATUS: SECURITY REMEDIATION REQUIRED
+====================================================================================================
