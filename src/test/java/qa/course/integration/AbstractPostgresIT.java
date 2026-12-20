@@ -10,7 +10,7 @@ import org.springframework.test.context.DynamicPropertySource;
 
 import org.springframework.transaction.annotation.Transactional;
 
-import org.testcontainers.containers.PostgreSQLContainer;
+import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
@@ -26,8 +26,7 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 public abstract class AbstractPostgresIT {
 
     @Container
-    protected static final PostgreSQLContainer<?> postgres =
-            PostgresTestDatabase.create();
+    protected static final PostgreSQLContainer postgres = PostgresTestDatabase.create();
 
     @DynamicPropertySource
     static void registerPostgresProperties(

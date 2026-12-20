@@ -1,0 +1,1310 @@
+[
+  {
+    "suite": "surefire",
+    "class": "qa.DatabaseIntegrationTest",
+    "name": "shouldConnectToH2Database",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.MockMvcIntegrationTest",
+    "name": "shouldReturn404ForUnknownEndpoint",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.MockitoIntegrationTest",
+    "name": "shouldReturnMockedCourseCount",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.QuizApiTest",
+    "name": "rejectsInvalidInput(String)[1]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.QuizApiTest",
+    "name": "rejectsInvalidInput(String)[2]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.QuizApiTest",
+    "name": "rejectsInvalidInput(String)[3]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.QuizApiTest",
+    "name": "rejectsInvalidInput(String)[4]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.QuizApiTest",
+    "name": "rejectsPost",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.QuizApiTest",
+    "name": "returnsGrade(int, boolean)[1]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.QuizApiTest",
+    "name": "returnsGrade(int, boolean)[2]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.QuizApiTest",
+    "name": "returnsGrade(int, boolean)[3]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.QuizApiTest",
+    "name": "rejectsUnknownRoute",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.QuizTest",
+    "name": "gradesValidScores(int, boolean)[1]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.QuizTest",
+    "name": "gradesValidScores(int, boolean)[2]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.QuizTest",
+    "name": "gradesValidScores(int, boolean)[3]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.QuizTest",
+    "name": "gradesValidScores(int, boolean)[4]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.QuizTest",
+    "name": "gradesValidScores(int, boolean)[5]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.QuizTest",
+    "name": "rejectsInvalidScores(int)[1]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.QuizTest",
+    "name": "rejectsInvalidScores(int)[2]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.TrustQaApplicationTest",
+    "name": "shouldLoadApplicationContext",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseControllerTest",
+    "name": "listsCourses",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseControllerTest",
+    "name": "createsDraft",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseControllerTest",
+    "name": "publishedOnly",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseControllerTest",
+    "name": "changesStatus(String, String)[1]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseControllerTest",
+    "name": "changesStatus(String, String)[2]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseControllerTest",
+    "name": "rejectsInvalidFields(String, int)[1]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseControllerTest",
+    "name": "rejectsInvalidFields(String, int)[2]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseControllerTest",
+    "name": "rejectsInvalidFields(String, int)[3]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseControllerTest",
+    "name": "rejectsInvalidFields(String, int)[4]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseControllerTest",
+    "name": "rejectsInvalidFields(String, int)[5]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseControllerTest",
+    "name": "rejectsInvalidFields(String, int)[6]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseControllerTest",
+    "name": "rejectsInvalidFields(String, int)[7]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseControllerTest",
+    "name": "readsById",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseControllerTest",
+    "name": "rejectsXml",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseControllerTest",
+    "name": "invalidTransition",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseControllerTest",
+    "name": "badId",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseControllerTest",
+    "name": "missing",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseControllerTest",
+    "name": "duplicate",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseControllerTest",
+    "name": "rejectsText",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseControllerTest",
+    "name": "malformedBody",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseControllerTest",
+    "name": "updatesCourse",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseValidationTest",
+    "name": "nullDuration",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseValidationTest",
+    "name": "acceptsLimits(CourseRequest)[1]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseValidationTest",
+    "name": "acceptsLimits(CourseRequest)[2]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseValidationTest",
+    "name": "acceptsLimits(CourseRequest)[3]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseValidationTest",
+    "name": "concurrentUpdate",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseValidationTest",
+    "name": "wrongType(String)[1]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseValidationTest",
+    "name": "wrongType(String)[2]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseValidationTest",
+    "name": "wrongType(String)[3]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseValidationTest",
+    "name": "wrongType(String)[4]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseValidationTest",
+    "name": "wrongType(String)[5]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseValidationTest",
+    "name": "wrongType(String)[6]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseValidationTest",
+    "name": "blankTitle(String)[1]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseValidationTest",
+    "name": "blankTitle(String)[2]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseValidationTest",
+    "name": "blankTitle(String)[3]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseValidationTest",
+    "name": "blankTitle(String)[4]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseValidationTest",
+    "name": "blankTitle(String)[5]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseValidationTest",
+    "name": "rejectsDelete",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseValidationTest",
+    "name": "allErrorsInOrder",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseValidationTest",
+    "name": "missing(String)[1]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseValidationTest",
+    "name": "missing(String)[2]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseValidationTest",
+    "name": "missing(String)[3]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseValidationTest",
+    "name": "duplicateAtFlush",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseValidationTest",
+    "name": "blankCode(String)[1]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseValidationTest",
+    "name": "blankCode(String)[2]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseValidationTest",
+    "name": "blankCode(String)[3]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseValidationTest",
+    "name": "blankCode(String)[4]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.controller.CourseValidationTest",
+    "name": "blankCode(String)[5]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.entity.CourseTest",
+    "name": "shouldUpdateCourseStatus",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.entity.CourseTest",
+    "name": "shouldHaveDraftStatusByDefault",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.entity.CourseTest",
+    "name": "shouldHaveNullIdBeforePersistence",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.entity.CourseTest",
+    "name": "shouldCreateValidCourse",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.entity.CourseTest",
+    "name": "shouldUpdateCourseTitle",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.repository.CourseRepositoryTest",
+    "name": "shouldRejectBlankTitle",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.repository.CourseRepositoryTest",
+    "name": "shouldFindPublishedCourses",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.repository.CourseRepositoryTest",
+    "name": "shouldRejectDuplicateCourseCode",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.repository.CourseRepositoryTest",
+    "name": "shouldSaveCourse",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.repository.CourseRepositoryTest",
+    "name": "shouldSearchByTitleIgnoringCase",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.repository.CourseRepositoryTest",
+    "name": "shouldCountCoursesByStatus",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.repository.CourseRepositoryTest",
+    "name": "shouldReturnEmptyForUnknownCode",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.repository.CourseRepositoryTest",
+    "name": "shouldFindCourseByIdAndStatus",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.repository.CourseRepositoryTest",
+    "name": "shouldUpdateCourse",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.repository.CourseRepositoryTest",
+    "name": "shouldDeleteCourse",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.repository.CourseRepositoryTest",
+    "name": "shouldGenerateTimestamps",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.repository.CourseRepositoryTest",
+    "name": "shouldReturnTrueForExistingCode",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.repository.CourseRepositoryTest",
+    "name": "shouldRejectInvalidDuration",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.repository.CourseRepositoryTest",
+    "name": "shouldFindCourseByCode",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.repository.CourseRepositoryTest",
+    "name": "shouldReturnFalseForUnknownCode",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.service.CourseServiceTest",
+    "name": "editsWithoutTreatingOwnCodeAsDuplicate(CourseStatus)[1]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.service.CourseServiceTest",
+    "name": "editsWithoutTreatingOwnCodeAsDuplicate(CourseStatus)[2]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.service.CourseServiceTest",
+    "name": "checksCodeBeforeSavingDraft",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.service.CourseServiceTest",
+    "name": "archivesActiveCourse(CourseStatus)[1]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.service.CourseServiceTest",
+    "name": "archivesActiveCourse(CourseStatus)[2]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.service.CourseServiceTest",
+    "name": "failedLookupPreventsInsert",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.service.CourseServiceTest",
+    "name": "propagatesWriteFailure",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.service.CourseServiceTest",
+    "name": "duplicateUpdateLeavesEntityUntouched",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.service.CourseServiceTest",
+    "name": "checksNewCodeBeforeChangingIt",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.service.CourseServiceTest",
+    "name": "requestsPublishedOnly",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.service.CourseServiceTest",
+    "name": "missingCourseStopsOperation(String)[1]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.service.CourseServiceTest",
+    "name": "missingCourseStopsOperation(String)[2]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.service.CourseServiceTest",
+    "name": "missingCourseStopsOperation(String)[3]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.service.CourseServiceTest",
+    "name": "missingCourseStopsOperation(String)[4]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.service.CourseServiceTest",
+    "name": "mapsAllCourses",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.service.CourseServiceTest",
+    "name": "cannotEditArchive",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.service.CourseServiceTest",
+    "name": "emptyCatalogReturnsEmptyList",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.service.CourseServiceTest",
+    "name": "stripsSpacesBeforeCheckingDuplicate",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.service.CourseServiceTest",
+    "name": "publishesDraft",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.service.CourseServiceTest",
+    "name": "readsEachStatusWithoutWriting(CourseStatus)[1]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.service.CourseServiceTest",
+    "name": "readsEachStatusWithoutWriting(CourseStatus)[2]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.service.CourseServiceTest",
+    "name": "readsEachStatusWithoutWriting(CourseStatus)[3]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.service.CourseServiceTest",
+    "name": "usesResultReturnedByPersistence",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.service.CourseServiceTest",
+    "name": "refusesNonDraftPublication(CourseStatus)[1]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.service.CourseServiceTest",
+    "name": "refusesNonDraftPublication(CourseStatus)[2]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "surefire",
+    "class": "qa.course.service.CourseServiceTest",
+    "name": "rejectsRepeatedArchive",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.CourseApiIT",
+    "name": "competingCreates",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.CourseApiIT",
+    "name": "lifecycle",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.CourseApiIT",
+    "name": "filtersPublished",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.CourseApiIT",
+    "name": "duplicateCreate",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.CourseApiIT",
+    "name": "duplicateUpdate",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.CourseApiIT",
+    "name": "rejectsBadData(String, String)[1]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.CourseApiIT",
+    "name": "rejectsBadData(String, String)[2]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.CourseApiIT",
+    "name": "rejectsBadData(String, String)[3]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.CourseApiIT",
+    "name": "rejectsBadData(String, String)[4]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.CourseApiIT",
+    "name": "rejectsBadData(String, String)[5]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.CourseApiIT",
+    "name": "rejectsBadData(String, String)[6]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.CourseApiIT",
+    "name": "rejectsBadData(String, String)[7]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.CourseApiIT",
+    "name": "rejectsBadData(String, String)[8]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.CourseApiIT",
+    "name": "rejectsBadData(String, String)[9]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.CourseApiIT",
+    "name": "rejectsBadData(String, String)[10]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.CourseApiIT",
+    "name": "rejectsBadData(String, String)[11]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.CourseApiIT",
+    "name": "rejectsBadData(String, String)[12]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.CourseApiIT",
+    "name": "rejectsBadData(String, String)[13]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.CourseApiIT",
+    "name": "rejectsBadData(String, String)[14]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.CourseApiIT",
+    "name": "missing(String)[1]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.CourseApiIT",
+    "name": "missing(String)[2]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.CourseApiIT",
+    "name": "missing(String)[3]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.CourseApiIT",
+    "name": "missing(String)[4]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.CourseApiIT",
+    "name": "staleWrite",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.CourseApiIT",
+    "name": "forbidden(String, String)[1]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.CourseApiIT",
+    "name": "forbidden(String, String)[2]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.CourseApiIT",
+    "name": "forbidden(String, String)[3]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.CourseApiIT",
+    "name": "forbidden(String, String)[4]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL Concurrency and Transaction Tests",
+    "name": "competingCreates",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL Concurrency and Transaction Tests",
+    "name": "competingTransitions(String, String)[1]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL Concurrency and Transaction Tests",
+    "name": "competingTransitions(String, String)[2]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL Concurrency and Transaction Tests",
+    "name": "independentCreates",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL Concurrency and Transaction Tests",
+    "name": "staleWriterCannotOverwriteWinner",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL Concurrency and Transaction Tests",
+    "name": "rollbackAfterFlush",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL End-to-End Course API Tests",
+    "name": "listsOnlyPublished",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL End-to-End Course API Tests",
+    "name": "transition(String, String, String)[1]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL End-to-End Course API Tests",
+    "name": "transition(String, String, String)[2]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL End-to-End Course API Tests",
+    "name": "transition(String, String, String)[3]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL End-to-End Course API Tests",
+    "name": "readsById",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL End-to-End Course API Tests",
+    "name": "forbiddenTransition(String, String)[1]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL End-to-End Course API Tests",
+    "name": "forbiddenTransition(String, String)[2]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL End-to-End Course API Tests",
+    "name": "forbiddenTransition(String, String)[3]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL End-to-End Course API Tests",
+    "name": "forbiddenTransition(String, String)[4]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL End-to-End Course API Tests",
+    "name": "updatesDraft",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL End-to-End Course API Tests",
+    "name": "duplicateCreate",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL End-to-End Course API Tests",
+    "name": "duplicateUpdate",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL End-to-End Course API Tests",
+    "name": "missing(String)[1]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL End-to-End Course API Tests",
+    "name": "missing(String)[2]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL End-to-End Course API Tests",
+    "name": "missing(String)[3]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL End-to-End Course API Tests",
+    "name": "missing(String)[4]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL End-to-End Course API Tests",
+    "name": "createsOneDraft",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL End-to-End Course API Tests",
+    "name": "listsAll",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL End-to-End Course API Tests",
+    "name": "invalid(String, String)[1]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL End-to-End Course API Tests",
+    "name": "invalid(String, String)[2]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL End-to-End Course API Tests",
+    "name": "invalid(String, String)[3]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL End-to-End Course API Tests",
+    "name": "invalid(String, String)[4]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL End-to-End Course API Tests",
+    "name": "invalid(String, String)[5]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL End-to-End Course API Tests",
+    "name": "invalid(String, String)[6]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL End-to-End Course API Tests",
+    "name": "invalid(String, String)[7]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL End-to-End Course API Tests",
+    "name": "invalid(String, String)[8]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL End-to-End Course API Tests",
+    "name": "invalid(String, String)[9]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL End-to-End Course API Tests",
+    "name": "invalid(String, String)[10]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL End-to-End Course API Tests",
+    "name": "invalid(String, String)[11]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL End-to-End Course API Tests",
+    "name": "invalid(String, String)[12]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL Course Repository Integration Tests",
+    "name": "shouldRollBackTransaction",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL Course Repository Integration Tests",
+    "name": "shouldFindTitleIgnoringCase(String)[1]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL Course Repository Integration Tests",
+    "name": "shouldFindTitleIgnoringCase(String)[2]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL Course Repository Integration Tests",
+    "name": "shouldFindTitleIgnoringCase(String)[3]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL Course Repository Integration Tests",
+    "name": "shouldConnectToPostgreSQL",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL Course Repository Integration Tests",
+    "name": "shouldSortByDurationDescending",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL Course Repository Integration Tests",
+    "name": "shouldDetectExistingCode",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL Course Repository Integration Tests",
+    "name": "shouldGenerateUuid",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL Course Repository Integration Tests",
+    "name": "shouldReloadPersistedCourse",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL Course Repository Integration Tests",
+    "name": "shouldSortByCodeAscending",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL Course Repository Integration Tests",
+    "name": "shouldReturnEmptyForMissingUuid",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL Course Repository Integration Tests",
+    "name": "shouldFindCoursesByStatus(CourseStatus)[1]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL Course Repository Integration Tests",
+    "name": "shouldFindCoursesByStatus(CourseStatus)[2]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL Course Repository Integration Tests",
+    "name": "shouldFindCoursesByStatus(CourseStatus)[3]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL Course Repository Integration Tests",
+    "name": "shouldIncrementVersion",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL Course Repository Integration Tests",
+    "name": "shouldPaginateCourses(int, int, String)[1]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL Course Repository Integration Tests",
+    "name": "shouldPaginateCourses(int, int, String)[2]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL Course Repository Integration Tests",
+    "name": "shouldPaginateCourses(int, int, String)[3]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL Course Repository Integration Tests",
+    "name": "shouldRejectDuplicateCode",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL Course Repository Integration Tests",
+    "name": "shouldMaintainUpdateTimestamp",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL Course Repository Integration Tests",
+    "name": "shouldPersistMultipleCourses",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL Course Repository Integration Tests",
+    "name": "shouldUpdateCourse",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL Course Repository Integration Tests",
+    "name": "shouldDeleteCourse",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL Course Repository Integration Tests",
+    "name": "shouldGenerateTimestamps",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "PostgreSQL Course Repository Integration Tests",
+    "name": "shouldRejectMissingCode",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.PostgresContainerIT",
+    "name": "postgres17",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.PostgresContainerIT",
+    "name": "cannotCreateTables",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.PostgresContainerIT",
+    "name": "isolatedDatabase",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.PostgresContainerIT",
+    "name": "databaseDefaults",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.PostgresContainerIT",
+    "name": "protectedHistory",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.PostgresContainerIT",
+    "name": "duplicateCode",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.PostgresContainerIT",
+    "name": "applicationCrud",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.PostgresContainerIT",
+    "name": "statusIndex",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.PostgresContainerIT",
+    "name": "restrictedUser",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.PostgresContainerIT",
+    "name": "migrationHistory",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.PostgresContainerIT",
+    "name": "checkConstraints(String, String, int, String)[1]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.PostgresContainerIT",
+    "name": "checkConstraints(String, String, int, String)[2]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.PostgresContainerIT",
+    "name": "checkConstraints(String, String, int, String)[3]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.PostgresContainerIT",
+    "name": "checkConstraints(String, String, int, String)[4]",
+    "status": "PASSED"
+  },
+  {
+    "suite": "failsafe",
+    "class": "qa.course.integration.PostgresContainerIT",
+    "name": "migrationOwner",
+    "status": "PASSED"
+  }
+]

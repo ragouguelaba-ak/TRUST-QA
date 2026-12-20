@@ -1,0 +1,5 @@
+surefire 114 tests
+failsafe 104 tests
+LINE 97.56%
+BRANCH 88.46%
+Quality checks passed

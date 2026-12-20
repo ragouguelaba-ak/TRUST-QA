@@ -1,25 +1,19 @@
 package qa.course.dto;
 
-import com.fasterxml.jackson.core.JsonParser;
-import com.fasterxml.jackson.core.JsonToken;
+import tools.jackson.core.JsonParser;
+import tools.jackson.core.JsonToken;
+import tools.jackson.databind.DeserializationContext;
+import tools.jackson.databind.ValueDeserializer;
 
-import com.fasterxml.jackson.databind.DeserializationContext;
-import com.fasterxml.jackson.databind.JsonDeserializer;
-
-import java.io.IOException;
-
-public class StrictMinutes
-        extends JsonDeserializer<Integer> {
+public class StrictMinutes extends ValueDeserializer<Integer> {
 
     @Override
     public Integer deserialize(
             JsonParser parser,
             DeserializationContext context
-    ) throws IOException {
+    ) {
 
-        if (!parser.hasToken(
-                JsonToken.VALUE_NUMBER_INT
-        )) {
+        if (!parser.hasToken(JsonToken.VALUE_NUMBER_INT)) {
 
             return context.reportInputMismatch(
                     Integer.class,

@@ -18,8 +18,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import static qa.course.integration
-        .CourseApiTestDataFactory.data;
+import static qa.course.integration.CourseApiTestDataFactory.data;
 
 @DisplayName("PostgreSQL End-to-End Course API Tests")
 class CoursePostgresApiIT
