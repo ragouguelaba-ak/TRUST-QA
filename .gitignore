@@ -67,6 +67,8 @@ postgres-data/
 # Docker overrides
 compose.override.yaml
 
+# Maven generated artifacts
+/target/
 
 # Generated security reports
 /reports/security/
@@ -74,14 +76,17 @@ compose.override.yaml
 # Generated migration evidence
 /reports/migration/
 
-# Maven generated artifacts
-/target/
-
 # Generated mutation reports
 /reports/mutation/
 
 # Generated performance reports
 /reports/performance/
+
+# Generated sbom reports
+/reports/sbom/
+
+# Generated release reports
+/reports/release/
 
 # Allure generated artifacts
 /allure-results/

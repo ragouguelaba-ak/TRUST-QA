@@ -100,6 +100,9 @@
             ${project.build.directory}/security/full
         </security.report.directory>
 
+        <!-- Software Bill of Materials -->
+        <cyclonedx.version>2.9.3</cyclonedx.version>
+
     </properties>
 
     <!-- =============================================== -->
@@ -669,6 +672,70 @@
                         <param>XML</param>
 
                     </outputFormats>
+
+                </configuration>
+
+            </plugin>
+
+            <!-- CycloneDX Software Bill of Materials -->
+
+            <plugin>
+
+                <groupId>org.cyclonedx</groupId>
+
+                <artifactId>cyclonedx-maven-plugin</artifactId>
+
+                <version>${cyclonedx.version}</version>
+
+                <executions>
+
+                    <execution>
+
+                        <id>generate-runtime-sbom</id>
+
+                        <phase>verify</phase>
+
+                        <goals>
+
+                            <goal>makeBom</goal>
+
+                        </goals>
+
+                    </execution>
+
+                </executions>
+
+                <configuration>
+
+                    <projectType>application</projectType>
+
+                    <schemaVersion>1.6</schemaVersion>
+
+                    <includeBomSerialNumber>true</includeBomSerialNumber>
+
+                    <includeCompileScope>true</includeCompileScope>
+
+                    <includeProvidedScope>false</includeProvidedScope>
+
+                    <includeRuntimeScope>true</includeRuntimeScope>
+
+                    <includeSystemScope>false</includeSystemScope>
+
+                    <includeTestScope>false</includeTestScope>
+
+                    <includeLicenseText>false</includeLicenseText>
+
+                    <outputReactorProjects>true</outputReactorProjects>
+
+                    <outputFormat>all</outputFormat>
+
+                    <outputName>trust-qa-sbom</outputName>
+
+                    <outputDirectory>
+                        ${project.build.directory}/sbom
+                    </outputDirectory>
+
+                    <verbose>false</verbose>
 
                 </configuration>
 
