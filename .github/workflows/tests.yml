@@ -122,6 +122,10 @@ jobs:
         if: always()
         run: python3 scripts/quality-gate.py
 
+      - name: Verify Allure reporting completeness
+        run: |
+          python3 scripts/allure-quality-gate.py
+
       # ---------------------------------------
       # Allure report
       # ---------------------------------------

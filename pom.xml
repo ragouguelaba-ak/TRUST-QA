@@ -35,7 +35,7 @@
 
         <jacoco.version>0.8.13</jacoco.version>
 
-        <allure.version>2.35.4</allure.version>
+        <allure.version>3.2.0</allure.version>
 
         <surefire.version>3.5.4</surefire.version>
 
@@ -61,7 +61,7 @@
 
         <!-- Security analysis -->
 
-        <dependency-check.version>12.2.2</dependency-check.version>
+        <dependency-check.version>13.1.0</dependency-check.version>
 
         <!-- Mutation testing -->
 
@@ -696,10 +696,14 @@
                         <phase>verify</phase>
 
                         <goals>
-
                             <goal>makeBom</goal>
-
                         </goals>
+
+                        <configuration>
+
+                            <classifier>runtime-sbom</classifier>
+
+                        </configuration>
 
                     </execution>
 
