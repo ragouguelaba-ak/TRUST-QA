@@ -90,6 +90,16 @@
 
         <rest-assured.version>6.0.0</rest-assured.version>
 
+        <!-- Security scanning configuration -->
+
+        <security.cvss.threshold>7.0</security.cvss.threshold>
+
+        <security.skipTestScope>false</security.skipTestScope>
+
+        <security.report.directory>
+            ${project.build.directory}/security/full
+        </security.report.directory>
+
     </properties>
 
     <!-- =============================================== -->
@@ -543,9 +553,7 @@
 
             </plugin>
 
-            <!-- ============================================= -->
-            <!-- OWASP Dependency-Check                        -->
-            <!-- ============================================= -->
+            <!-- OWASP Dependency-Check -->
 
             <plugin>
 
@@ -557,37 +565,28 @@
 
                 <configuration>
 
-                    <!-- Security quality gate -->
-
                     <failBuildOnCVSS>7.0</failBuildOnCVSS>
 
                     <failOnError>true</failOnError>
 
-                    <!-- NVD configuration -->
-
-                    <nvdApiKeyEnvironmentVariable>NVD_API_KEY</nvdApiKeyEnvironmentVariable>
-
-                    <!-- Java-focused analysis -->
+                    <skipTestScope>false</skipTestScope>
 
                     <assemblyAnalyzerEnabled>false</assemblyAnalyzerEnabled>
 
-                    <!-- Include testing dependencies -->
+                    <nvdApiKeyEnvironmentVariable>
+                        NVD_API_KEY
+                    </nvdApiKeyEnvironmentVariable>
 
-                    <skipTestScope>false</skipTestScope>
-
-                    <!-- Report configuration -->
+                    <suppressionFiles>
+                        <suppressionFile>
+                            ${project.basedir}/config/security/dependency-check-suppressions.xml
+                        </suppressionFile>
+                    </suppressionFiles>
 
                     <formats>
-
                         <format>HTML</format>
-
                         <format>JSON</format>
-
                     </formats>
-
-                    <outputDirectory>
-                        ${project.build.directory}
-                    </outputDirectory>
 
                 </configuration>
 
@@ -678,5 +677,85 @@
         </plugins>
 
     </build>
+
+    <profiles>
+
+        <!-- Runtime dependency security scan -->
+
+        <profile>
+
+            <id>security-runtime</id>
+
+            <properties>
+                <security.scan.scope>runtime</security.scan.scope>
+            </properties>
+
+            <build>
+
+                <plugins>
+
+                    <plugin>
+
+                        <groupId>org.owasp</groupId>
+
+                        <artifactId>dependency-check-maven</artifactId>
+
+                        <configuration>
+
+                            <skipTestScope>true</skipTestScope>
+
+                            <outputDirectory>
+                                ${project.build.directory}/security/runtime
+                            </outputDirectory>
+
+                        </configuration>
+
+                    </plugin>
+
+                </plugins>
+
+            </build>
+
+        </profile>
+
+        <!-- Full dependency security scan -->
+
+        <profile>
+
+            <id>security-full</id>
+
+            <properties>
+                <security.scan.scope>full</security.scan.scope>
+            </properties>
+
+            <build>
+
+                <plugins>
+
+                    <plugin>
+
+                        <groupId>org.owasp</groupId>
+
+                        <artifactId>dependency-check-maven</artifactId>
+
+                        <configuration>
+
+                            <skipTestScope>false</skipTestScope>
+
+                            <outputDirectory>
+                                ${project.build.directory}/security/full
+                            </outputDirectory>
+
+                        </configuration>
+
+                    </plugin>
+
+                </plugins>
+
+            </build>
+
+        </profile>
+
+    </profiles>
 
 </project>

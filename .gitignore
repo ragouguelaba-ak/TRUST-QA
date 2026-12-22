@@ -67,14 +67,15 @@ postgres-data/
 # Docker overrides
 compose.override.yaml
 
-# Maven generated artifacts
-/target/
+
+# Generated security reports
+/reports/security/
 
 # Generated migration evidence
 /reports/migration/
 
-# Generated security reports
-/reports/security/
+# Maven generated artifacts
+/target/
 
 # Generated mutation reports
 /reports/mutation/
