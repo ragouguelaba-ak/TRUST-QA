@@ -1,0 +1,23 @@
+{
+  "project": "trust-qa",
+  "displayName": "TRUST-QA",
+  "groupId": "dev.trustqa",
+  "repository": "ragouguelaba-ak/TRUST-QA",
+  "javaVersion": 21,
+  "releaseBranch": "main",
+  "tagPrefix": "v",
+  "minimumTests": 218,
+  "minimumLineCoverage": 95.0,
+  "minimumBranchCoverage": 85.0,
+  "minimumMutationScore": 90.0,
+  "maximumBlockingVulnerabilities": 0,
+  "securityThreshold": 7.0,
+  "sbomSpecification": "1.6",
+  "requiredArtifacts": [
+    "jar",
+    "sbom-json",
+    "sbom-xml",
+    "release-metadata",
+    "checksums"
+  ]
+}
