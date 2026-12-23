@@ -5,6 +5,7 @@ import subprocess
 import sys
 import zipfile
 from pathlib import Path
+import argparse
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,6 +27,16 @@ def project_version():
 
 
 def main():
+    
+    parser = argparse.ArgumentParser()
+
+    parser.add_argument(
+        "--stage",
+        choices=["candidate", "final"],
+        default="candidate",
+    )
+
+    args = parser.parse_args()
 
     try:
 
@@ -35,7 +46,11 @@ def main():
 
         version = project_version()
 
-        candidate = policy["candidate_version"]
+        candidate = (
+            policy["candidate_version"]
+            if args.stage == "candidate"
+            else policy["target_version"]
+        )
 
         artifact = policy["artifact_id"]
 
