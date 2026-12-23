@@ -1,0 +1,31 @@
+# TRUST-QA repository ownership
+
+* @ragouguelaba-ak
+
+# Application source code
+/src/main/ @ragouguelaba-ak
+
+# Automated testing
+/src/test/ @ragouguelaba-ak
+
+# Build configuration
+/pom.xml @ragouguelaba-ak
+
+# Continuous integration
+/.github/workflows/ @ragouguelaba-ak
+
+# Repository governance
+/.github/CODEOWNERS @ragouguelaba-ak
+/config/github/ @ragouguelaba-ak
+
+# Security configuration
+/config/security/ @ragouguelaba-ak
+
+# Infrastructure
+/infrastructure/ @ragouguelaba-ak
+
+# Automation scripts
+/scripts/ @ragouguelaba-ak
+
+# Performance testing
+/performance/ @ragouguelaba-ak

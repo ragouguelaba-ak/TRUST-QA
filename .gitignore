@@ -66,3 +66,39 @@ postgres-data/
 
 # Docker overrides
 compose.override.yaml
+
+# Maven generated artifacts
+/target/
+
+# Generated security reports
+/reports/security/
+
+# Generated migration evidence
+/reports/migration/
+
+# Generated mutation reports
+/reports/mutation/
+
+# Generated performance reports
+/reports/performance/
+
+# Generated sbom reports
+/reports/sbom/
+
+# Generated release reports
+/reports/release/
+
+# Allure generated artifacts
+/allure-results/
+/allure-report/
+
+# Local environment configuration
+.env
+.env.local
+
+# Python generated files
+__pycache__/
+*.pyc
+
+# Local logs
+*.log

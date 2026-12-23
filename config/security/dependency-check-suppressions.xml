@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<suppressions
+    xmlns="https://jeremylong.github.io/DependencyCheck/dependency-suppression.1.3.xsd">
+
+    <!--
+        TRUST-QA Dependency Security Policy
+
+        No active vulnerability suppressions.
+
+        Every future suppression requires:
+        - Exact Maven dependency coordinates
+        - Exact dependency version
+        - Individual vulnerability identifier
+        - Documented technical evidence
+        - Expiration date
+        - Scheduled security review
+
+        Historical Allure 2.35.4 exceptions retired
+        following migration to Allure Jupiter 3.2.0.
+    -->
+
+</suppressions>

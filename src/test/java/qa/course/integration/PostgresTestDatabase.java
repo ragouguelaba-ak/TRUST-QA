@@ -4,7 +4,8 @@ import java.util.UUID;
 
 import org.springframework.test.context.DynamicPropertyRegistry;
 
-import org.testcontainers.containers.PostgreSQLContainer;
+import org.testcontainers.postgresql.PostgreSQLContainer;
+
 import org.testcontainers.utility.MountableFile;
 
 final class PostgresTestDatabase {
@@ -15,9 +16,9 @@ final class PostgresTestDatabase {
     private static final String MIG =
             UUID.randomUUID().toString();
 
-    static PostgreSQLContainer<?> create() {
+    static PostgreSQLContainer create() {
 
-        return new PostgreSQLContainer<>("postgres:17")
+        return new PostgreSQLContainer("postgres:17")
 
                 .withDatabaseName("trustqa_it")
 
@@ -47,7 +48,7 @@ final class PostgresTestDatabase {
 
     static void register(
             DynamicPropertyRegistry registry,
-            PostgreSQLContainer<?> database
+            PostgreSQLContainer database
     ) {
 
         // Application datasource

@@ -1,0 +1,122 @@
+name: TRUST-QA Security Verification
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+      - 'feature/**'
+      - 'fix/**'
+      - 'hotfix/**'
+
+  pull_request:
+    branches:
+      - main
+      - develop
+
+  schedule:
+    - cron: "0 22 * * 0"
+
+  workflow_dispatch:
+
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+
+  dependency-security:
+
+    name: OWASP Dependency Security
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 60
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Configure Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Bootstrap patched Docker transport
+        shell: bash
+        run: |
+          bash scripts/bootstrap-docker-transport.sh
+
+      - name: Verify environment
+        run: |
+          java -version
+          mvn -version
+          python3 --version
+
+      - name: Validate Maven configuration
+        run: mvn -B -ntp validate
+
+      - name: Validate security scripts
+        run: |
+          bash -n scripts/run-security-checks.sh
+          python3 -m py_compile scripts/security-dashboard.py
+
+      - name: Validate vulnerability suppressions
+        run: |
+          python3 -m py_compile scripts/validate-suppressions.py
+          python3 scripts/validate-suppressions.py
+
+      - name: Execute security quality gates
+        env:
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+        run: bash scripts/run-security-checks.sh
+
+      - name: Publish security dashboard
+        if: always()
+        shell: bash
+        run: |
+          echo "## TRUST-QA Security Verification" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+          if [ -f target/security/dashboard.txt ]; then
+
+            echo '```text' >> "$GITHUB_STEP_SUMMARY"
+
+            cat target/security/dashboard.txt \
+              >> "$GITHUB_STEP_SUMMARY"
+
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+          else
+
+            echo "Security dashboard unavailable." \
+              >> "$GITHUB_STEP_SUMMARY"
+
+          fi
+
+      - name: Upload security evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-reports-${{ github.run_id }}
+          path: |
+            target/security/runtime/*.html
+            target/security/runtime/*.json
+            target/security/full/*.html
+            target/security/full/*.json
+            target/security/dashboard.txt
+            target/security/dashboard.json
+          retention-days: 14
+          if-no-files-found: warn

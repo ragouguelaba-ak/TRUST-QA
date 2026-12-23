@@ -1,0 +1,69 @@
+<?xml version="1.0"?>
+
+<!DOCTYPE module PUBLIC
+    "-//Checkstyle//DTD Checkstyle Configuration 1.3//EN"
+    "https://checkstyle.org/dtds/configuration_1_3.dtd">
+
+<module name="Checker">
+
+    <property name="charset" value="UTF-8"/>
+
+    <property name="severity" value="error"/>
+
+    <!-- ========================================= -->
+    <!-- File-level checks                         -->
+    <!-- ========================================= -->
+
+    <module name="FileTabCharacter"/>
+
+    <!-- ========================================= -->
+    <!-- Java syntax checks                        -->
+    <!-- ========================================= -->
+
+    <module name="TreeWalker">
+
+        <!-- Import management -->
+
+        <module name="RedundantImport"/>
+
+        <!-- Java statements -->
+
+        <module name="EmptyStatement"/>
+
+        <module name="MultipleVariableDeclarations"/>
+
+        <module name="OneStatementPerLine"/>
+
+        <!-- Conditional logic -->
+
+        <module name="EqualsHashCode"/>
+
+        <module name="StringLiteralEquality"/>
+
+        <module name="SimplifyBooleanExpression"/>
+
+        <module name="SimplifyBooleanReturn"/>
+
+        <!-- Control flow -->
+
+        <module name="NeedBraces">
+
+            <property
+                name="allowSingleLineStatement"
+                value="true"/>
+
+        </module>
+
+        <!-- Class and method naming -->
+
+        <module name="TypeName"/>
+
+        <module name="MethodName"/>
+
+        <module name="ParameterName"/>
+
+        <module name="LocalVariableName"/>
+
+    </module>
+
+</module>

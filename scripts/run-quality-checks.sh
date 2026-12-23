@@ -63,7 +63,7 @@ Environment=${CI:-local}
 Build.Tool=Maven
 EOF
 
-    npx --yes allure-commandline@2.34.1 generate \
+    npx --yes allure-commandline@2.46.2 generate \
         target/allure-results \
         --clean \
         -o target/allure-report \
