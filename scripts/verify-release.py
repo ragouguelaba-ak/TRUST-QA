@@ -7,6 +7,7 @@ import re
 import sys
 
 from pathlib import Path
+from release_version import VERSION_PATTERN
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,7 +52,7 @@ def verify(directory, expected_commit=None):
     version = metadata["version"]
 
     if not re.fullmatch(
-        r"\d+\.\d+\.\d+(?:-SNAPSHOT)?",
+        VERSION_PATTERN,
         version
     ):
         raise ValueError("Invalid version")

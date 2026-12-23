@@ -104,6 +104,12 @@ python3 scripts/verify-release.py \
 echo
 echo "[9/11] Testing release automation"
 
+echo "Testing shared version policy"
+
+python3 scripts/test_release_version.py
+
+echo "Testing release validation and artifact integrity"
+
 python3 scripts/test-release-tools.py
 
 echo
