@@ -102,3 +102,56 @@ __pycache__/
 
 # Local logs
 *.log
+
+# Maven build output
+/target/
+**/target/
+
+# Java generated files
+*.class
+*.exec
+*.dump
+*.dumpstream
+
+# Python generated files
+__pycache__/
+*.py[cod]
+
+# Local environment configuration
+.env
+.env.local
+.env.production
+.env.performance
+
+# Environment templates
+!.env.example
+!.env.template
+
+# Generated Allure reports
+/allure-results/
+/allure-report/
+
+# Generated performance reports
+/reports/performance/**/report.html
+/reports/performance/**/result.json
+/reports/performance/**/database.txt
+/reports/performance/**/services.log
+
+# Generated release evidence
+/reports/release/generated/
+
+# Local security evidence
+/reports/security/generated/
+
+# Local release artifacts
+/dist/
+/release-artifacts/
+
+# IDE configuration
+.idea/
+.vscode/
+*.iml
+
+# Operating system
+.DS_Store
+Thumbs.db
