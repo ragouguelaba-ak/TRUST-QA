@@ -101,6 +101,87 @@ class VersionValidationTest(unittest.TestCase):
                 ""
             )
 
+    def test_candidate_allowed_in_dry_run(self):
+
+        self.assertFalse(
+            version_tool.validate(
+                "0.3.0-RC1",
+                "dry-run",
+                ""
+            )
+        )
+
+    def test_candidate_rejected_for_release(self):
+
+        with self.assertRaises(ValueError):
+
+            version_tool.validate(
+                "0.3.0-RC1",
+                "release",
+                "v0.3.0-RC1"
+            )
+
+    def test_second_candidate_allowed(self):
+
+        self.assertFalse(
+            version_tool.validate(
+                "0.3.0-RC2",
+                "dry-run",
+                ""
+            )
+        )
+
+    def test_candidate_zero_rejected(self):
+
+        with self.assertRaises(ValueError):
+
+            version_tool.validate(
+                "0.3.0-RC0",
+                "dry-run",
+                ""
+            )
+
+    def test_candidate_leading_zero_rejected(self):
+
+        with self.assertRaises(ValueError):
+
+            version_tool.validate(
+                "0.3.0-RC01",
+                "dry-run",
+                ""
+            )
+
+    def test_final_version_stable_in_dry_run(self):
+
+        self.assertTrue(
+            version_tool.validate(
+                "0.3.0",
+                "dry-run",
+                ""
+            )
+        )
+
+    def test_custom_tag_prefix(self):
+
+        self.assertTrue(
+            version_tool.validate(
+                "0.3.0",
+                "release",
+                "release-0.3.0",
+                "release-"
+            )
+        )
+
+    def test_invalid_release_mode(self):
+
+        with self.assertRaises(ValueError):
+
+            version_tool.validate(
+                "0.3.0",
+                "unknown",
+                ""
+            )
+
 
 class ArtifactVerificationTest(unittest.TestCase):
 

@@ -32,6 +32,7 @@ STANDARD_WORKFLOWS = (
 RELEASE_BRANCHES = {
     "feature/sprint-3-release-automation",
     "fix/sprint-3-docker-transport-security",
+    "feature/sprint-3-release-preparation",
 }
 
 

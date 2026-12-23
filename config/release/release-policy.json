@@ -1,0 +1,31 @@
+{
+  "project": "TRUST-QA",
+  "artifact_id": "trust-qa",
+  "target_version": "0.3.0",
+  "candidate_version": "0.3.0-RC1",
+  "next_development_version": "0.4.0-SNAPSHOT",
+  "minimum_tests": {
+    "surefire": 114,
+    "failsafe": 104,
+    "total": 218
+  },
+  "coverage": {
+    "minimum_line_percent": 95.0,
+    "minimum_branch_percent": 85.0
+  },
+  "mutation": {
+    "minimum_kill_percent": 90.0
+  },
+  "security": {
+    "cvss_threshold": 7.0,
+    "maximum_runtime_blockers": 0,
+    "maximum_full_blockers": 0
+  },
+  "required_documents": [
+    "README.md",
+    "CHANGELOG.md",
+    "docs/releases/v0.3.0.md",
+    "docs/releases/release-checklist.md"
+  ],
+  "publication_enabled": false
+}

@@ -2,11 +2,16 @@
 
 import argparse
 import json
-import re
 import sys
 import xml.etree.ElementTree as ET
 
 from pathlib import Path
+
+from release_version import (
+    validate_version,
+    classify_version,
+    is_final,
+)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,13 +23,6 @@ POM = ROOT / "pom.xml"
 NS = {
     "m": "http://maven.apache.org/POM/4.0.0"
 }
-
-VERSION_PATTERN = re.compile(
-    r"(0|[1-9]\d*)\."
-    r"(0|[1-9]\d*)\."
-    r"(0|[1-9]\d*)"
-    r"(-SNAPSHOT)?"
-)
 
 
 def load_project():
@@ -47,7 +45,9 @@ def load_project():
     )
 
     if not artifact or not version or not group:
-        raise ValueError("Missing Maven project coordinates")
+        raise ValueError(
+            "Missing Maven project coordinates"
+        )
 
     return {
         "artifact": artifact.strip(),
@@ -58,18 +58,34 @@ def load_project():
 
 def validate(version, mode, tag, prefix="v"):
 
-    if not VERSION_PATTERN.fullmatch(version):
+    # Validate the complete version format.
+    validate_version(version)
+
+    if mode not in {"dry-run", "release"}:
         raise ValueError(
-            f"Invalid project version: {version}"
+            f"Invalid release mode: {mode}"
         )
 
-    snapshot = version.endswith("-SNAPSHOT")
+    version_type = classify_version(version)
+
+    stable = is_final(version)
 
     if mode == "release":
 
-        if snapshot:
+        if version_type == "SNAPSHOT":
             raise ValueError(
                 "Snapshot versions cannot be published"
+            )
+
+        if version_type == "RELEASE_CANDIDATE":
+            raise ValueError(
+                "Release candidates cannot be published "
+                "as final releases"
+            )
+
+        if not stable:
+            raise ValueError(
+                "Only stable versions can be published"
             )
 
         expected_tag = f"{prefix}{version}"
@@ -79,12 +95,14 @@ def validate(version, mode, tag, prefix="v"):
                 f"Expected tag {expected_tag}, received {tag}"
             )
 
-    return not snapshot
+    return stable
 
 
 def main():
 
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(
+        description="TRUST-QA release version validation"
+    )
 
     parser.add_argument(
         "--mode",
@@ -108,16 +126,24 @@ def main():
         project = load_project()
 
         if project["artifact"] != config["project"]:
-            raise ValueError("Unexpected project artifact")
+            raise ValueError(
+                "Unexpected project artifact"
+            )
 
         if project["group"] != config["groupId"]:
-            raise ValueError("Unexpected Maven group")
+            raise ValueError(
+                "Unexpected Maven group"
+            )
 
         stable = validate(
             project["version"],
             args.mode,
             args.tag,
             config["tagPrefix"]
+        )
+
+        version_type = classify_version(
+            project["version"]
         )
 
     except (
@@ -138,6 +164,7 @@ def main():
     print(f"Project       : {project['artifact']}")
     print(f"Group         : {project['group']}")
     print(f"Version       : {project['version']}")
+    print(f"Version type  : {version_type}")
     print(f"Mode          : {args.mode}")
     print(f"Stable version: {stable}")
     print(f"Git tag       : {args.tag or 'Not required'}")
