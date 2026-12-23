@@ -155,3 +155,7 @@ __pycache__/
 # Operating system
 .DS_Store
 Thumbs.db
+
+# Generated k6 execution summaries
+/reports/performance/**/summary.json
+/reports/performance/**/summary.txt
