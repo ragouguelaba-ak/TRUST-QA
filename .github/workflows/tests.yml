@@ -1,12 +1,13 @@
 name: TRUST-QA Continuous Integration
 
 on:
-
   push:
     branches:
       - main
       - develop
       - 'feature/**'
+      - 'fix/**'
+      - 'hotfix/**'
 
   pull_request:
     branches:
@@ -14,6 +15,7 @@ on:
       - develop
 
   workflow_dispatch:
+
 
 permissions:
   contents: read
@@ -74,6 +76,9 @@ jobs:
 
       - name: Validate workflow bootstrap configuration
         run: python scripts/validate-workflow-bootstrap.py
+
+      - name: Validate workflow trigger configuration
+        run: python scripts/validate-workflow-triggers.py
 
       # ---------------------------------------
       # Configure Node.js

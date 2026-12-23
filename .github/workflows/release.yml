@@ -1,11 +1,10 @@
 name: TRUST-QA Release Automation
 
 on:
-
   push:
-
     branches:
       - feature/sprint-3-release-automation
+      - fix/sprint-3-docker-transport-security
 
     tags:
       - "v*"
