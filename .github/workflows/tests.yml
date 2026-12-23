@@ -80,6 +80,12 @@ jobs:
       - name: Validate workflow trigger configuration
         run: python scripts/validate-workflow-triggers.py
 
+      - name: Validate signing rehearsal configuration
+        run: python scripts/validate-signing-workflow.py
+
+      - name: Validate signing rehearsal shell syntax
+        run: bash -n scripts/signing-rehearsal.sh
+
       # ---------------------------------------
       # Configure Node.js
       # ---------------------------------------
