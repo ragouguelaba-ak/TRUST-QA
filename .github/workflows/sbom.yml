@@ -46,6 +46,11 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Bootstrap patched Docker transport
+        shell: bash
+        run: |
+          bash scripts/bootstrap-docker-transport.sh
+
       - name: Verify environment
         run: |
           java -version

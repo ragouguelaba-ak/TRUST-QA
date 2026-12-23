@@ -103,6 +103,10 @@
         <!-- Software Bill of Materials -->
         <cyclonedx.version>2.9.3</cyclonedx.version>
 
+        <!-- Patched Docker Java testing transport -->
+
+        <trustqa.docker.transport.version>3.7.1-trustqa.1</trustqa.docker.transport.version>
+
     </properties>
 
     <!-- =============================================== -->
@@ -267,6 +271,20 @@
             <groupId>org.testcontainers</groupId>
             <artifactId>testcontainers-postgresql</artifactId>
             <scope>test</scope>
+        </dependency>
+
+        <!-- Patched Docker Java transport. Test scope only. -->
+
+        <dependency>
+
+            <groupId>com.github.docker-java</groupId>
+
+            <artifactId>docker-java-transport-zerodep</artifactId>
+
+            <version>${trustqa.docker.transport.version}</version>
+
+            <scope>test</scope>
+
         </dependency>
 
     </dependencies>
@@ -672,6 +690,10 @@
                         <param>XML</param>
 
                     </outputFormats>
+
+                    <jvmArgs>
+                        <jvmArg>-Dallure.results.directory=${project.build.directory}/allure-mutation-results</jvmArg>
+                    </jvmArgs>
 
                 </configuration>
 

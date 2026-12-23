@@ -64,6 +64,17 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Bootstrap patched Docker transport
+        shell: bash
+        run: |
+          bash scripts/bootstrap-docker-transport.sh
+
+      - name: Install workflow validation dependency
+        run: python -m pip install PyYAML==6.0.3
+
+      - name: Validate workflow bootstrap configuration
+        run: python scripts/validate-workflow-bootstrap.py
+
       # ---------------------------------------
       # Configure Node.js
       # ---------------------------------------
