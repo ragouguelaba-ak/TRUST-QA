@@ -11,7 +11,7 @@ All significant changes to TRUST-QA are documented here.
 - Release candidate validation.
 - Repository governance configuration.
 
-## [0.3.0] - Unreleased
+## [0.3.0] - Release prepared
 
 ### Added
 

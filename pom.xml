@@ -17,7 +17,7 @@
     <!-- Project information -->
     <groupId>dev.trustqa</groupId>
     <artifactId>trust-qa</artifactId>
-    <version>0.3.0-RC1</version>
+    <version>0.3.0</version>
     <name>TRUST-QA</name>
 
     <description>
