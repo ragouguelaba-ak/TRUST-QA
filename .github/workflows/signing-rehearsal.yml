@@ -1,0 +1,89 @@
+name: TRUST-QA Sigstore Signing Rehearsal
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: signing-rehearsal-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+
+  signing-rehearsal:
+
+    name: Verify Keyless Signing Infrastructure
+
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      github.repository == 'ragouguelaba-ak/TRUST-QA' &&
+      vars.RELEASE_PUBLISH_ENABLED == 'false'
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 15
+
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Verify rehearsal configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          bash -n scripts/signing-rehearsal.sh
+
+      - name: Install Cosign
+        uses: sigstore/cosign-installer@v4.1.4
+        with:
+          cosign-release: "v3.1.5"
+
+      - name: Verify Cosign installation
+        run: cosign version
+
+      - name: Execute signing rehearsal
+        shell: bash
+        env:
+          RELEASE_PUBLISH_ENABLED: ${{ vars.RELEASE_PUBLISH_ENABLED }}
+        run: |
+          bash scripts/signing-rehearsal.sh
+
+      - name: Upload signing evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: signing-rehearsal-${{ github.run_id }}
+          path: |
+            target/signing-rehearsal/rehearsal.txt
+            target/signing-rehearsal/rehearsal.sigstore.json
+            target/signing-rehearsal/SHA256SUMS
+            target/signing-rehearsal/modified-document.log
+            target/signing-rehearsal/incorrect-identity.log
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Publish verification summary
+        shell: bash
+        run: |
+          {
+            echo "## TRUST-QA Signing Rehearsal"
+            echo
+            echo "| Verification | Result |"
+            echo "|---|---|"
+            echo "| OIDC authentication | PASS |"
+            echo "| Keyless signing | PASS |"
+            echo "| Certificate identity | PASS |"
+            echo "| Original signature | PASS |"
+            echo "| Modified document rejection | PASS |"
+            echo "| Incorrect identity rejection | PASS |"
+            echo "| Production publication | Disabled |"
+          } >> "$GITHUB_STEP_SUMMARY"
