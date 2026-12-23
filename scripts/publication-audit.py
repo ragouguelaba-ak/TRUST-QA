@@ -197,11 +197,10 @@ def main():
 
     variable = execute(
         "gh",
-        "variable",
-        "get",
-        "RELEASE_PUBLISH_ENABLED",
-        "--repo",
-        repository,
+        "api",
+        f"repos/{repository}/actions/variables/RELEASE_PUBLISH_ENABLED",
+        "--jq",
+        ".value",
     )
 
     check(
