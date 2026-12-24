@@ -105,6 +105,20 @@ jobs:
 
           python3 scripts/test-provenance.py
 
+      - name: Test release consumer verification
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          bash -n scripts/download-release.sh
+          bash -n scripts/verify-downloaded-release.sh
+
+          python3 -m py_compile \
+            scripts/test-consumer-verification.py \
+            scripts/final-publication-preflight.py
+
+          python3 scripts/test-consumer-verification.py
+
       - name: Execute all release quality gates
         env:
           NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
