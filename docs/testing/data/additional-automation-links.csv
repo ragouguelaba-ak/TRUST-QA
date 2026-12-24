@@ -1,0 +1,9 @@
+test_case_id,automation_type,automation_reference,review_status,evidence_scope
+TC-014,JAVA,qa.course.controller.CourseValidationTest#blankCode(String)[4],VERIFIED,Whitespace tab rejection
+TC-014,JAVA,qa.course.controller.CourseValidationTest#blankCode(String)[5],VERIFIED,Whitespace newline rejection
+TC-019,JAVA,qa.course.controller.CourseValidationTest#blankTitle(String)[2],VERIFIED,Empty title rejection
+TC-019,JAVA,qa.course.controller.CourseValidationTest#blankTitle(String)[4],VERIFIED,Whitespace tab rejection
+TC-019,JAVA,qa.course.controller.CourseValidationTest#blankTitle(String)[5],VERIFIED,Whitespace newline rejection
+TC-001,JAVA,qa.course.controller.CourseValidationTest#acceptsLimits(CourseRequest)[1],VERIFIED,Minimum valid request accepted
+TC-001,JAVA,qa.course.controller.CourseValidationTest#acceptsLimits(CourseRequest)[2],VERIFIED,Maximum course code length accepted
+TC-001,JAVA,qa.course.controller.CourseValidationTest#acceptsLimits(CourseRequest)[3],VERIFIED,Maximum title and description accepted

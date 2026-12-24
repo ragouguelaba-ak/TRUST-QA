@@ -49,3 +49,17 @@ TC-047,NFR-001,Prevent lost concurrent updates,Concurrency,Two operations observ
 TC-048,NFR-002,Verify transactional rollback,Transaction,Known persistent state exists,Execute operation that fails before commit,Original committed state preserved
 TC-049,NFR-003,Verify performance quality thresholds,Performance,Isolated performance environment available,Execute configured k6 scenario,Configured functional latency and database gates pass
 TC-050,NFR-004,Verify published release integrity,ReleaseVerification,Published release and trusted commit available,Execute consumer verification,Checksums signature metadata and provenance verified
+TC-051,VAL-008,Reject decimal duration,EquivalencePartitioning,Other fields valid,POST durationMinutes as 30.5,HTTP 400 INVALID_BODY
+TC-052,VAL-008,Reject numeric string duration,EquivalencePartitioning,Other fields valid,"POST durationMinutes as JSON string ""30""",HTTP 400 INVALID_BODY
+TC-053,VAL-008,Reject boolean duration,EquivalencePartitioning,Other fields valid,POST durationMinutes as true,HTTP 400 INVALID_BODY
+TC-054,VAL-008,Reject array duration,EquivalencePartitioning,Other fields valid,POST durationMinutes as [],HTTP 400 INVALID_BODY
+TC-055,VAL-008,Reject object duration,EquivalencePartitioning,Other fields valid,POST durationMinutes as {},HTTP 400 INVALID_BODY
+TC-056,VAL-008,Reject integer overflow,BoundaryValue,Other fields valid,POST durationMinutes as 2147483648,HTTP 400 INVALID_BODY
+TC-057,VAL-006,Reject explicit null duration,Negative,Other fields valid,POST null durationMinutes,HTTP 400 VALIDATION_FAILED including durationMinutes
+TC-058,VAL-001,Reject missing course code,Negative,Other fields valid,POST request without code,HTTP 400 VALIDATION_FAILED including code
+TC-059,VAL-003,Reject missing title,Negative,Other fields valid,POST request without title,HTTP 400 VALIDATION_FAILED including title
+TC-060,ERR-004,Reject empty JSON object,Contract,Application available,POST empty JSON object,HTTP 400 VALIDATION_FAILED with code durationMinutes title in order
+TC-061,API-008,Reject unsupported DELETE,Negative,Valid UUID available,DELETE /api/courses/{id},HTTP 405 with Allow containing GET and PUT
+TC-062,ERR-007,Prevent database error disclosure,ExceptionMapping,Service throws unique constraint exception with private detail,POST valid course,HTTP 409 UNIQUE_CONFLICT without private detail
+TC-063,API-009,Reject unsupported request content type,Contract,Application available,POST text/plain request,HTTP 415 Unsupported Media Type
+TC-064,API-009,Reject unsupported response format,Contract,Application available,GET courses with Accept application/xml,HTTP 406 Not Acceptable

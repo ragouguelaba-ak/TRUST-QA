@@ -29,3 +29,7 @@ NFR-001,Concurrency,Prevent silent lost updates during concurrent modifications,
 NFR-002,DataIntegrity,Preserve consistent database state after failed transactional operations,P1,RSK-005,CourseService.java
 NFR-003,Performance,Meet the configured performance quality thresholds,P1,RSK-008,performance-summary.py
 NFR-004,ReleaseIntegrity,Verify release checksums signatures and artifact provenance,P0,RSK-011,verify-downloaded-release.sh
+VAL-008,Validation,Reject non-integer JSON duration values and values exceeding integer representation,P1,RSK-003,StrictMinutes.java
+API-008,Functional,Reject unsupported DELETE operations on individual course resources,P2,RSK-004,CourseController.java
+ERR-007,ErrorHandling,Exclude internal database exception details from recognized uniqueness errors,P1,RSK-004,GlobalExceptionHandler.java
+API-009,Functional,Enforce supported request and response media types,P2,RSK-004,CourseController.java
