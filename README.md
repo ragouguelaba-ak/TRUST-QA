@@ -428,6 +428,19 @@ for additional instructions.
 
 ## Documentation
 
+### Architecture documentation
+
+| Document | Description |
+|---|---|
+| [System architecture](docs/architecture/system-architecture.md) | Application components and responsibilities |
+| [Test architecture](docs/architecture/test-architecture.md) | Automated testing layers and execution |
+| [Database architecture](docs/architecture/database-architecture.md) | Persistence, migrations and concurrency |
+| [Release architecture](docs/architecture/release-architecture.md) | Secure software delivery |
+| [Sequence diagrams](docs/architecture/sequence-diagrams.md) | Application and testing interactions |
+
+### Release documentation
+
+
 - [Changelog](CHANGELOG.md)
 - [Release notes](docs/releases/v0.3.0.md)
 - [Release verification](docs/releases/verification.md)
