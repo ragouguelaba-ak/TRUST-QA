@@ -6,6 +6,7 @@ on:
       - feature/sprint-3-release-automation
       - fix/sprint-3-docker-transport-security
       - feature/sprint-3-release-preparation
+      - fix/sprint-3-publication-hardening
 
     tags:
       - "v*"
@@ -94,6 +95,29 @@ jobs:
           bash -n scripts/release-check.sh
           bash -n scripts/sign-release.sh
           bash -n scripts/verify-signatures.sh
+
+      - name: Test provenance verification
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          bash -n scripts/verify-provenance.sh
+
+          python3 scripts/test-provenance.py
+
+      - name: Test release consumer verification
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          bash -n scripts/download-release.sh
+          bash -n scripts/verify-downloaded-release.sh
+
+          python3 -m py_compile \
+            scripts/test-consumer-verification.py \
+            scripts/final-publication-preflight.py
+
+          python3 scripts/test-consumer-verification.py
 
       - name: Execute all release quality gates
         env:
@@ -206,20 +230,17 @@ jobs:
             target/release/SHA256SUMS
           create-storage-record: false
 
-      - name: Verify JAR provenance
+      - name: Verify all artifact provenance
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
 
-          gh attestation verify \
-            target/release/trust-qa-*.jar \
-            --repo "$GITHUB_REPOSITORY" \
-            --signer-workflow \
-            "$GITHUB_REPOSITORY/.github/workflows/release.yml" \
-            --source-digest "$GITHUB_SHA" \
-            --source-ref "$GITHUB_REF"
+          bash scripts/verify-provenance.sh \
+            "$GITHUB_REF_NAME" \
+            "$GITHUB_SHA" \
+            target/release
 
       - name: Create GitHub Release
         env:
