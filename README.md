@@ -1,251 +1,242 @@
 # TRUST-QA
 
-### Automated Quality Engineering and Software Testing Platform
+### Automated Quality Engineering and Secure Release Platform
 
-[![Continuous Integration](https://github.com/ragouguelaba-ak/TRUST-QA/actions/workflows/tests.yml/badge.svg)](https://github.com/ragouguelaba-ak/TRUST-QA/actions/workflows/tests.yml)
-[![Security Verification](https://github.com/ragouguelaba-ak/TRUST-QA/actions/workflows/security.yml/badge.svg)](https://github.com/ragouguelaba-ak/TRUST-QA/actions/workflows/security.yml)
-[![Software Bill of Materials](https://github.com/ragouguelaba-ak/TRUST-QA/actions/workflows/sbom.yml/badge.svg)](https://github.com/ragouguelaba-ak/TRUST-QA/actions/workflows/sbom.yml)
+[![Continuous Integration](https://github.com/ragouguelaba-ak/TRUST-QA/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/ragouguelaba-ak/TRUST-QA/actions/workflows/tests.yml)
+[![Security Verification](https://github.com/ragouguelaba-ak/TRUST-QA/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/ragouguelaba-ak/TRUST-QA/actions/workflows/security.yml)
+[![Software Bill of Materials](https://github.com/ragouguelaba-ak/TRUST-QA/actions/workflows/sbom.yml/badge.svg?branch=main)](https://github.com/ragouguelaba-ak/TRUST-QA/actions/workflows/sbom.yml)
+[![Release Automation](https://github.com/ragouguelaba-ak/TRUST-QA/actions/workflows/release.yml/badge.svg)](https://github.com/ragouguelaba-ak/TRUST-QA/actions/workflows/release.yml)
+[![GitHub Release](https://img.shields.io/github/v/release/ragouguelaba-ak/TRUST-QA)](https://github.com/ragouguelaba-ak/TRUST-QA/releases/latest)
 
-![Java](https://img.shields.io/badge/Java-21-orange)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4-green)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-blue)
-![Maven](https://img.shields.io/badge/Build-Maven-red)
+![Java](https://img.shields.io/badge/Java-21-ED8B00)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4-6DB33F)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169E1)
+![Docker](https://img.shields.io/badge/Docker-Enabled-2496ED)
+![Testing](https://img.shields.io/badge/Testing-JUnit%20%7C%20Mockito-25A162)
+![Performance](https://img.shields.io/badge/Performance-k6-7D64FF)
+![Supply Chain](https://img.shields.io/badge/Supply%20Chain-Sigstore-0052CC)
 
 ## Overview
 
-TRUST-QA is a Java-based quality engineering platform
-demonstrating automated software testing throughout the
-software development lifecycle.
+TRUST-QA is a software quality engineering project demonstrating
+automated testing, continuous verification, performance engineering
+and secure software delivery for a Java Spring Boot application.
 
-The project uses a Spring Boot course management application
+The application provides a course management REST API that serves
 as the system under test.
 
-It combines functional testing, database verification,
-performance engineering, mutation testing, dependency
-security analysis and continuous integration.
+The project exercises the software delivery lifecycle from
+unit testing and database validation through signed release
+publication and independent artifact verification.
 
-## Engineering objectives
+## Engineering highlights
 
-- Detect software regressions early.
-- Verify application behavior through real HTTP requests.
-- Validate database persistence and transaction integrity.
-- Evaluate concurrent application behavior.
-- Measure performance under different workloads.
-- Assess automated test effectiveness.
-- Automate software supply chain verification.
-- Enforce measurable release quality requirements.
+- Layered automated testing with JUnit and Mockito.
+- REST API validation using MockMvc and REST Assured.
+- PostgreSQL integration testing with Testcontainers.
+- Database migration verification with Flyway.
+- Concurrent request and optimistic locking tests.
+- Transaction rollback verification.
+- Performance testing across five k6 workload scenarios.
+- Automated code coverage and mutation testing.
+- Dependency vulnerability analysis.
+- CycloneDX software inventory generation.
+- GitHub Actions continuous integration.
+- Sigstore keyless release signing.
+- Independent release integrity and provenance verification.
 
-## Verified engineering results
+## Release evidence
 
-The following measurements were recorded during Sprint 3
-release candidate preparation.
+The following measurements were recorded during the
+v0.3.0 release cycle.
 
-| Metric | Result |
+| Engineering metric | Result |
 |---|---:|
 | Automated application tests | 218 |
 | Surefire tests | 114 |
 | Failsafe integration tests | 104 |
-| Test failures | 0 |
-| Test errors | 0 |
-| Skipped tests | 0 |
-| Line coverage | 97.56% |
-| Branch coverage | 88.46% |
-| Targeted mutation kill rate | 100% |
-| Performance workload scenarios | 5 |
+| Application test pass rate | 100% |
+| JaCoCo line coverage | 97.56% |
+| JaCoCo branch coverage | 88.46% |
+| PIT mutation kill rate on configured targets | 100% |
+| Runtime dependency findings in recorded scan | 0 |
+| Full dependency findings in recorded scan | 0 |
+| Performance scenarios | 5 |
+| Final publication preflight checks | 39/39 |
+| Post-release audit checks | 33/33 |
+| Published release assets | 6 |
+| Verified artifact attestations | 5/5 |
 
-These are recorded baseline measurements. GitHub Actions
-provides the current workflow execution results.
+These measurements describe the recorded release cycle.
+The workflow badges above reflect subsequent workflow executions.
 
 ## Architecture
 
 ```mermaid
 flowchart TD
+    A[REST API Clients] --> B[Spring Boot REST Controllers]
+    B --> C[Service Layer]
+    C --> D[Spring Data JPA]
+    D --> E[(PostgreSQL)]
+    F[Flyway Migrations] --> E
 
-    A[GitHub Actions] --> B[Maven Build]
-
-    B --> C[Unit Testing]
-    B --> D[Integration Testing]
-    B --> E[Performance Testing]
-    B --> F[Security Verification]
-
-    C --> G[JUnit 5 and Mockito]
-    C --> H[MockMvc]
-
-    D --> I[REST Assured]
-    D --> J[Testcontainers]
-
-    J --> K[PostgreSQL]
-    I --> L[Spring Boot API]
-    L --> K
-
-    E --> M[Grafana k6]
-
-    F --> N[OWASP Dependency-Check]
-    F --> O[CycloneDX SBOM]
-
-    G --> P[Quality Gates]
-    H --> P
-    I --> P
-    K --> P
-    M --> P
-    N --> P
-    O --> P
-
-    P --> Q[Release Verification]
+    G[MockMvc Tests] --> B
+    H[Mockito Unit Tests] --> C
+    I[Repository Integration Tests] --> D
+    J[Testcontainers] --> E
+    K[REST Assured] --> A
+    L[k6 Performance Tests] --> A
 ```
 
 ## Technology stack
 
-| Category | Technology |
+| Category | Technologies |
 |---|---|
-| Programming language | Java 21 |
+| Language | Java 21 |
 | Application framework | Spring Boot 4 |
 | Build automation | Maven |
-| Unit testing | JUnit 5 |
+| Unit testing | JUnit Jupiter |
 | Mocking | Mockito |
 | Controller testing | MockMvc |
-| API automation | REST Assured |
-| Relational database | PostgreSQL 17 |
-| In-memory database | H2 |
+| API testing | REST Assured |
+| Persistence | Spring Data JPA |
+| Databases | PostgreSQL, H2 |
 | Database migrations | Flyway |
-| Container testing | Testcontainers |
-| Container orchestration | Docker Compose |
+| Integration environment | Testcontainers |
+| Containerization | Docker, Docker Compose |
 | Performance testing | Grafana k6 |
 | Code coverage | JaCoCo |
 | Mutation testing | PIT |
 | Test reporting | Allure |
-| Security analysis | OWASP Dependency-Check |
+| Dependency analysis | OWASP Dependency-Check |
 | Software inventory | CycloneDX |
 | CI/CD | GitHub Actions |
-| Automation scripting | Python and Bash |
+| Release signing | Sigstore Cosign |
+| Artifact provenance | GitHub Artifact Attestations |
+| Automation | Bash, Python |
 
-## Testing strategy
+## Test architecture
 
-### Unit testing
+```mermaid
+flowchart TD
+    A[Automated Quality Verification]
+    A --> B[Unit Tests]
+    A --> C[Integration Tests]
+    A --> D[Performance Tests]
+    A --> E[Security and Release Tests]
 
-Unit tests verify isolated application behavior.
+    B --> B1[Entity Behavior]
+    B --> B2[Business Rules]
+    B --> B3[Mockito Interactions]
 
-Coverage includes:
+    C --> C1[REST API Contracts]
+    C --> C2[PostgreSQL Persistence]
+    C --> C3[Concurrency and Transactions]
 
-- Business rules
-- Entity behavior
-- Service logic
-- Input validation
-- Exception handling
-- Repository interaction verification
+    D --> D1[Smoke and Load]
+    D --> D2[Stress and Spike]
+    D --> D3[Soak]
 
-### Controller testing
-
-MockMvc verifies the HTTP interface and controller behavior.
-
-Test scenarios include:
-
-- Successful API operations
-- Invalid request payloads
-- Missing resources
-- Duplicate resources
-- HTTP response codes
-- JSON response validation
-- Exception mapping
-
-### Database integration testing
-
-PostgreSQL integration tests use isolated Testcontainers
-environments.
-
-Verification includes:
-
-- Entity persistence
-- Database constraints
-- Unique course codes
-- Repository queries
-- Transaction rollback
-- Optimistic locking
-- Flyway migration execution
-
-### End-to-end API testing
-
-REST Assured sends HTTP requests to a running Spring Boot
-application.
-
-Tests evaluate interactions between application layers,
-HTTP responses and persisted database state.
-
-### Concurrency testing
-
-Concurrent execution scenarios assess application behavior
-when multiple requests interact with shared resources.
-
-The test suite evaluates transaction consistency, duplicate
-operations and optimistic locking behavior.
-
-### Mutation testing
-
-PIT evaluates the effectiveness of automated tests by
-introducing controlled changes into selected application
-classes.
-
-The recorded Sprint 3 mutation analysis achieved a 100%
-kill rate for the selected mutation scope.
-
-### Performance testing
-
-Grafana k6 evaluates application behavior under five
-workload models.
-
-| Scenario | Purpose |
-|---|---|
-| Smoke | Basic performance verification |
-| Load | Expected workload behavior |
-| Stress | Increased workload evaluation |
-| Spike | Sudden traffic changes |
-| Soak | Sustained execution stability |
-
-## Performance benchmark
-
-| Scenario | Requests | RPS | P95 ms | P99 ms | HTTP errors |
-|---|---:|---:|---:|---:|---:|
-| Smoke | 15 | 2.71 | 79.25 | 128.23 | 0.00% |
-| Load | 3,339 | 27.58 | 50.70 | 69.75 | 0.00% |
-| Stress | 11,595 | 64.07 | 44.61 | 70.53 | 0.00% |
-| Spike | 7,728 | 151.91 | 100.25 | 183.37 | 0.00% |
-| Soak | 12,603 | 13.99 | 41.53 | 63.43 | 0.00% |
-
-These measurements were obtained in an isolated development
-environment. Results may vary with hardware and workload
-configuration.
-
-[Detailed performance benchmarks](docs/performance/sprint-3-benchmarks.md)
-
-## Project structure
-
-```text
-TRUST-QA/
-├── .github/
-│   ├── workflows/
-│   ├── CODEOWNERS
-│   └── pull_request_template.md
-├── config/
-│   ├── github/
-│   ├── release/
-│   └── security/
-├── docs/
-│   ├── performance/
-│   └── releases/
-├── infrastructure/
-│   └── docker-transport/
-├── scripts/
-├── src/
-│   ├── main/
-│   │   ├── java/
-│   │   └── resources/
-│   └── test/
-│       ├── java/
-│       └── resources/
-├── CHANGELOG.md
-├── README.md
-└── pom.xml
+    E --> E1[Dependency Analysis]
+    E --> E2[SBOM Validation]
+    E --> E3[Artifact Verification]
 ```
+
+## Automated testing strategy
+
+| Test level | Objective | Tools |
+|---|---|---|
+| Unit | Validate business logic and boundaries | JUnit, Mockito |
+| Controller | Validate HTTP behavior and error responses | MockMvc |
+| Repository | Validate persistence and database constraints | JPA, H2, PostgreSQL |
+| Integration | Validate complete application workflows | REST Assured |
+| Concurrency | Validate competing operations and consistency | Java concurrency utilities |
+| Performance | Evaluate latency, throughput and stability | k6 |
+| Mutation | Evaluate fault detection by automated tests | PIT |
+| Security | Identify reported vulnerable dependencies | OWASP Dependency-Check |
+| Release | Validate integrity and provenance | Cosign, GitHub CLI |
+
+## Performance engineering
+
+The performance suite uses isolated infrastructure to evaluate
+application behavior under different workload patterns.
+
+| Scenario | Objective |
+|---|---|
+| Smoke | Confirm basic API functionality |
+| Load | Evaluate expected operational demand |
+| Stress | Evaluate behavior under increasing demand |
+| Spike | Evaluate sudden workload increases |
+| Soak | Evaluate sustained execution |
+
+### Recorded performance results
+
+| Scenario | Requests | Requests/s | P95 | P99 | HTTP errors |
+|---|---:|---:|---:|---:|---:|
+| Smoke | 15 | 2.71 | 79.25 ms | 128.23 ms | 0.00% |
+| Load | 3,339 | 27.58 | 50.70 ms | 69.75 ms | 0.00% |
+| Stress | 11,595 | 64.07 | 44.61 ms | 70.53 ms | 0.00% |
+| Spike | 7,728 | 151.91 | 100.25 ms | 183.37 ms | 0.00% |
+| Soak | 12,603 | 13.99 | 41.53 ms | 63.43 ms | 0.00% |
+
+The five selected executions contain 35,280 HTTP requests.
+Seven recorded executions, including two additional smoke runs,
+contain 35,310 HTTP requests.
+
+Results depend on the test environment and workload configuration.
+They are historical measurements and do not establish production
+capacity guarantees.
+
+## Quality gates
+
+The release process enforces measurable quality requirements.
+
+| Metric | Minimum requirement | Recorded result |
+|---|---:|---:|
+| Application tests | 218 | 218 |
+| Line coverage | 95% | 97.56% |
+| Branch coverage | 85% | 88.46% |
+| Mutation kill rate | 90% | 100% |
+| Blocking runtime vulnerabilities | 0 | 0 |
+| Blocking full-scan vulnerabilities | 0 | 0 |
+
+The mutation score applies to the configured mutation testing scope.
+
+Dependency scan results reflect the configured analyzers,
+dependency inventory and vulnerability data available at execution time.
+
+## CI/CD pipeline
+
+```mermaid
+flowchart TD
+    A[Push or Pull Request]
+    A --> B[Build and Automated Tests]
+    A --> C[Dependency Security Scan]
+    A --> D[SBOM Generation]
+
+    B --> E[Quality Gates]
+    C --> E
+    D --> E
+
+    E --> F[Protected Main Branch]
+    F --> G[Authorized Release Tag]
+    G --> H[Release Verification]
+    H --> I[Sigstore Signing]
+    I --> J[Artifact Attestations]
+    J --> K[GitHub Release]
+    K --> L[Independent Consumer Verification]
+```
+
+## GitHub Actions workflows
+
+| Workflow | Responsibility |
+|---|---|
+| [Continuous Integration](.github/workflows/tests.yml) | Regression tests and quality verification |
+| [Security Verification](.github/workflows/security.yml) | Dependency security gates |
+| [SBOM](.github/workflows/sbom.yml) | Software inventory generation |
+| [Concurrency Stability](.github/workflows/concurrency.yml) | Concurrent execution verification |
+| [Signing Rehearsal](.github/workflows/signing-rehearsal.yml) | Keyless signing validation |
+| [Release Automation](.github/workflows/release.yml) | Release verification, signing and publication |
 
 ## Getting started
 
@@ -253,13 +244,12 @@ TRUST-QA/
 
 - Java 21
 - Maven
+- Docker with Docker Compose
+- Python 3.12
 - Git
-- Docker
-- Docker Compose
-- Python 3
-- PyYAML
-- Bash
-- Node.js and npm for Allure report generation
+
+Additional security and release operations require GitHub CLI
+and Cosign.
 
 ### Clone the repository
 
@@ -276,220 +266,192 @@ java -version
 
 mvn -version
 
-docker version
+python3 --version
+
+docker --version
 
 docker compose version
-
-python3 --version
 ```
 
-### Prepare the test dependency environment
-
-The project maintains a patched Docker transport dependency
-for its Testcontainers integration.
+### Prepare the Docker transport dependency
 
 ```bash
 bash scripts/bootstrap-docker-transport.sh
 ```
 
-The bootstrap process verifies the pinned upstream source,
-applies the maintained patch and installs the resulting
-artifact into the local Maven repository.
-
 ### Execute the automated test suite
 
 ```bash
-mvn clean verify
+mvn -B -ntp clean verify
 ```
 
-### Generate the automated test summary
+### Generate test results
 
 ```bash
 python3 scripts/test-summary.py
-```
 
-### Validate quality gates
-
-```bash
 python3 scripts/quality-gate.py
 ```
 
-### Validate Allure completeness
+### Execute individual test categories
 
 ```bash
-python3 scripts/allure-quality-gate.py
+mvn test -Dtest=CourseServiceTest
+
+mvn test -Dtest=CourseControllerTest
+
+mvn test -Dtest=CourseRepositoryTest
 ```
 
-## Performance testing
+### Execute mutation testing
 
-Run the performance scenarios individually.
+```bash
+mvn -B -ntp test-compile \
+  org.pitest:pitest-maven:mutationCoverage
+
+python3 scripts/mutation-summary.py
+```
+
+### Execute performance testing
 
 ```bash
 ./scripts/run-performance.sh smoke
-```
 
-```bash
 ./scripts/run-performance.sh load
-```
 
-```bash
 ./scripts/run-performance.sh stress
-```
 
-```bash
 ./scripts/run-performance.sh spike
-```
 
-```bash
 ./scripts/run-performance.sh soak
 ```
 
-Generate the performance summary.
+Review the recorded results.
 
 ```bash
 python3 scripts/performance-summary.py
 ```
 
-## Mutation testing
+### Execute dependency security analysis
 
 ```bash
-mvn test-compile \
-  org.pitest:pitest-maven:mutationCoverage
-```
+bash scripts/run-security-checks.sh
 
-Generated mutation reports are available under:
-
-```text
-target/pit-reports/
-```
-
-## Security verification
-
-The project uses separate runtime and full dependency scans.
-
-```bash
-./scripts/run-security-checks.sh
-```
-
-Display the security dashboard.
-
-```bash
 python3 scripts/security-dashboard.py
 ```
 
-Security controls include:
+Vulnerability data synchronization requires network access.
+Initial synchronization can take additional time.
 
-- Dependency vulnerability analysis
-- CVSS-based quality gates
-- Suppression policy validation
-- Dependency integrity verification
-- Security regression monitoring
-- Software Bill of Materials generation
+### Execute release verification
 
-The configured blocking CVSS threshold is 7.0.
+```bash
+./scripts/release-check.sh dry-run
 
-Security scan results depend on vulnerability database
-freshness and enabled analyzers. Passing a dependency scan
-does not guarantee the absence of vulnerabilities.
+python3 scripts/release-dashboard.py
+```
 
-## Quality gates
-
-| Quality indicator | Release policy |
-|---|---:|
-| Minimum application tests | 218 |
-| Minimum line coverage | 95% |
-| Minimum branch coverage | 85% |
-| Minimum mutation kill rate | 90% |
-| Maximum test failures | 0 |
-| Maximum test errors | 0 |
-| Maximum runtime security blockers | 0 |
-| Maximum full security blockers | 0 |
-| Performance P95 latency | Below 500 ms |
-| Performance P99 latency | Below 1,000 ms |
-
-## Continuous integration
-
-GitHub Actions automates the following workflows.
-
-| Workflow | Responsibility |
-|---|---|
-| Continuous Integration | Build, tests and quality checks |
-| Security Verification | Dependency vulnerability analysis |
-| Software Bill of Materials | CycloneDX generation and validation |
-| Concurrency Stability | Repeated concurrent testing |
-| Release Automation | Release candidate verification |
-
-The main branch is protected by required status checks.
-
-## Test reports
+## Generated test reports
 
 | Report | Location |
 |---|---|
 | Surefire | `target/surefire-reports/` |
 | Failsafe | `target/failsafe-reports/` |
-| JaCoCo | `target/site/jacoco/` |
+| JaCoCo | `target/site/jacoco/index.html` |
+| PIT | `target/pit-reports/` |
 | Allure results | `target/allure-results/` |
-| PIT mutation testing | `target/pit-reports/` |
 | Performance | `target/performance/` |
-| Security analysis | `target/security/` |
+| Security | `target/security/` |
+| SBOM | `target/sbom/` |
+| Release candidate | `target/release/` |
 
-## Release management
+## Software supply-chain security
 
-Check the current project version.
+The release process incorporates:
 
-```bash
-python3 scripts/project-version.py info
+- Protected main branch.
+- Restricted release tag creation.
+- Release tag update and deletion restrictions.
+- Production deployment environment restrictions.
+- Automated dependency vulnerability scanning.
+- CycloneDX JSON and XML software inventories.
+- SHA-256 checksum manifests.
+- Sigstore keyless signing.
+- Certificate identity verification.
+- GitHub artifact attestations.
+- Independent consumer verification.
+
+## Official release
+
+### TRUST-QA v0.3.0
+
+Published on December 24, 2026.
+
+[Download the official release](https://github.com/ragouguelaba-ak/TRUST-QA/releases/tag/v0.3.0)
+
+[View the production workflow](https://github.com/ragouguelaba-ak/TRUST-QA/actions/runs/51514801936)
+
+Approved source commit:
+
+```text
+6934d471582b22147be3c58469cc0e143469e8a4
 ```
 
-Validate release preparation.
+### Release artifacts
+
+| File | Description |
+|---|---|
+| `trust-qa-0.3.0.jar` | Executable application |
+| `trust-qa-sbom.json` | CycloneDX JSON inventory |
+| `trust-qa-sbom.xml` | CycloneDX XML inventory |
+| `release-metadata.json` | Release metadata |
+| `SHA256SUMS` | SHA-256 integrity manifest |
+| `SHA256SUMS.sigstore.json` | Sigstore signature bundle |
+
+### Independent release verification
+
+Use a trusted checkout of the verification scripts.
 
 ```bash
-./scripts/prepare-release-candidate.sh dry-run
+./scripts/download-release.sh v0.3.0
 ```
-
-Validate a packaged release candidate.
 
 ```bash
-python3 scripts/validate-release-candidate.py
+./scripts/verify-downloaded-release.sh \
+  v0.3.0 \
+  6934d471582b22147be3c58469cc0e143469e8a4 \
+  "$HOME/TRUST-QA-downloads/v0.3.0"
 ```
 
-Run the release rehearsal.
-
-```bash
-./scripts/release-check.sh dry-run
-```
-
-Display the release readiness dashboard.
-
-```bash
-python3 scripts/release-dashboard.py
-```
+See the [release verification guide](docs/releases/verification.md)
+for additional instructions.
 
 ## Documentation
 
 - [Changelog](CHANGELOG.md)
 - [Release notes](docs/releases/v0.3.0.md)
+- [Release verification](docs/releases/verification.md)
 - [Release checklist](docs/releases/release-checklist.md)
-- [Performance benchmarks](docs/performance/sprint-3-benchmarks.md)
-- [Release policy](config/release/release-policy.json)
 
 ## Engineering roadmap
 
-- Browser automation with Playwright
-- Page Object Model implementation
-- API contract testing
-- Service virtualization
-- Observability testing
-- Resilience testing
-- Distributed testing
-- Kubernetes integration
+Planned development areas include:
+
+- Playwright and TypeScript browser automation.
+- Page Object Model implementation.
+- Cross-browser testing.
+- Accessibility testing.
+- Visual regression testing.
+- Consumer-driven API contract testing.
+- Service virtualization.
+- Authentication and authorization testing.
+- Distributed test execution.
 
 ## Author
 
-**Ragouguelaba Agoda Koussema**
+**Ragouguelaba AGODA-KOUSSEMA**
 
-PhD in Science and Engineering
+PhD in Science and Engineering  
+Software Engineering | Test Automation | Cybersecurity
 
-Software Engineering | Quality Engineering | Cybersecurity
-
-GitHub: [ragouguelaba-ak](https://github.com/ragouguelaba-ak)
+[GitHub Profile](https://github.com/ragouguelaba-ak)
