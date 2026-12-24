@@ -32,13 +32,13 @@ TC-030,UNMAPPED,,PENDING
 TC-031,UNMAPPED,,PENDING
 TC-032,UNMAPPED,,PENDING
 TC-033,UNMAPPED,,PENDING
-TC-034,UNMAPPED,,PENDING
-TC-035,UNMAPPED,,PENDING
-TC-036,UNMAPPED,,PENDING
-TC-037,UNMAPPED,,PENDING
-TC-038,UNMAPPED,,PENDING
-TC-039,UNMAPPED,,PENDING
-TC-040,UNMAPPED,,PENDING
+TC-034,JAVA,PostgreSQL End-to-End Course API Tests#duplicateCreate,VERIFIED
+TC-035,JAVA,PostgreSQL End-to-End Course API Tests#updatesDraftWithoutChangingCode,VERIFIED
+TC-036,JAVA,PostgreSQL End-to-End Course API Tests#duplicateUpdate,VERIFIED
+TC-037,JAVA,"PostgreSQL End-to-End Course API Tests#forbiddenTransition(String, String)[4]",VERIFIED
+TC-038,JAVA,"PostgreSQL End-to-End Course API Tests#forbiddenTransition(String, String)[1]",VERIFIED
+TC-039,JAVA,"PostgreSQL End-to-End Course API Tests#forbiddenTransition(String, String)[2]",VERIFIED
+TC-040,JAVA,"PostgreSQL End-to-End Course API Tests#forbiddenTransition(String, String)[3]",VERIFIED
 TC-041,UNMAPPED,,PENDING
 TC-042,JAVA,qa.course.controller.CourseControllerTest#malformedBody,VERIFIED
 TC-043,JAVA,qa.course.controller.CourseControllerTest#missing,VERIFIED

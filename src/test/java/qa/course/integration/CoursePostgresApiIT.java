@@ -269,6 +269,14 @@ class CoursePostgresApiIT
                 .body(data("DRV-001"))
                 .post();
 
+        // Explicit business-rule HTTP assertions
+        response.then().statusCode(409);
+
+        assertEquals(
+                "DUPLICATE_CODE",
+                response.jsonPath().getString("code")
+        );
+
         rejected(
                 response,
                 409,
@@ -294,6 +302,14 @@ class CoursePostgresApiIT
         Response response = api()
                 .body(data("DRV-001"))
                 .put("/" + id);
+
+        // Explicit business-rule HTTP assertions
+        response.then().statusCode(409);
+
+        assertEquals(
+                "DUPLICATE_CODE",
+                response.jsonPath().getString("code")
+        );
 
         rejected(
                 response,
@@ -434,6 +450,14 @@ class CoursePostgresApiIT
                     .patch(path + "/" + next);
         }
 
+        // Explicit business-rule HTTP assertions
+        response.then().statusCode(409);
+
+        assertEquals(
+                "INVALID_STATUS",
+                response.jsonPath().getString("code")
+        );
+
         rejected(
                 response,
                 409,
@@ -551,4 +575,100 @@ class CoursePostgresApiIT
                 before
         );
     }
+
+
+    // API-PG-031
+    // TC-035 / BUS-002
+    // Update an editable course while retaining its own code.
+
+    @Test
+    @DisplayName("API-PG-031 - Update draft without changing its code")
+    void updatesDraftWithoutChangingCode() {
+
+        UUID id = create("DRV-001");
+
+        Response original = api()
+                .get("/" + id);
+
+        original.then()
+                .statusCode(200);
+
+        assertEquals(
+                "DRV-001",
+                original.jsonPath().getString("code")
+        );
+
+        String originalTitle =
+                original.jsonPath().getString("title");
+
+        String updatedTitle =
+                "Advanced defensive driving";
+
+        org.junit.jupiter.api.Assertions.assertNotEquals(
+                updatedTitle,
+                originalTitle
+        );
+
+        var body = data("DRV-001");
+
+        body.put("title", updatedTitle);
+
+        Response response = api()
+                .body(body)
+                .put("/" + id);
+
+        response.then()
+                .statusCode(200);
+
+        assertEquals(
+                id.toString(),
+                response.jsonPath().getString("id")
+        );
+
+        assertEquals(
+                "DRV-001",
+                response.jsonPath().getString("code")
+        );
+
+        assertEquals(
+                updatedTitle,
+                response.jsonPath().getString("title")
+        );
+
+        assertEquals(
+                "DRAFT",
+                response.jsonPath().getString("status")
+        );
+
+        UUID persistedId = db.matches(
+                response,
+                body,
+                "DRAFT",
+                1
+        );
+
+        assertEquals(id, persistedId);
+
+        assertEquals(
+                1,
+                db.rows().size()
+        );
+
+        Response reloaded = api()
+                .get("/" + id);
+
+        reloaded.then()
+                .statusCode(200);
+
+        assertEquals(
+                updatedTitle,
+                reloaded.jsonPath().getString("title")
+        );
+
+        assertEquals(
+                "DRV-001",
+                reloaded.jsonPath().getString("code")
+        );
+    }
+
 }

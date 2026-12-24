@@ -7,3 +7,9 @@ TC-019,JAVA,qa.course.controller.CourseValidationTest#blankTitle(String)[5],VERI
 TC-001,JAVA,qa.course.controller.CourseValidationTest#acceptsLimits(CourseRequest)[1],VERIFIED,Minimum valid request accepted
 TC-001,JAVA,qa.course.controller.CourseValidationTest#acceptsLimits(CourseRequest)[2],VERIFIED,Maximum course code length accepted
 TC-001,JAVA,qa.course.controller.CourseValidationTest#acceptsLimits(CourseRequest)[3],VERIFIED,Maximum title and description accepted
+TC-034,JAVA,qa.course.service.CourseServiceTest#stripsSpacesBeforeCheckingDuplicate,VERIFIED,Service rejects a normalized duplicate code without saving the entity.
+TC-035,JAVA,qa.course.service.CourseServiceTest#editsWithoutTreatingOwnCodeAsDuplicate(CourseStatus)[1],VERIFIED,Service permits editing an editable course without checking its unchanged code for duplicates.
+TC-035,JAVA,qa.course.service.CourseServiceTest#editsWithoutTreatingOwnCodeAsDuplicate(CourseStatus)[2],VERIFIED,Service permits editing the second eligible status without checking its unchanged code for duplicates.
+TC-036,JAVA,qa.course.service.CourseServiceTest#duplicateUpdateLeavesEntityUntouched,VERIFIED,Duplicate update preserves the previous code and title and prevents persistence.
+TC-037,JAVA,qa.course.service.CourseServiceTest#cannotEditArchive,VERIFIED,Archived course modification raises a business exception and prevents persistence.
+TC-040,JAVA,qa.course.service.CourseServiceTest#rejectsRepeatedArchive,VERIFIED,Repeated archival raises an invalid status exception and prevents persistence.
