@@ -1,16 +1,16 @@
 test_case_id,automation_type,automation_reference,review_status
 TC-001,JAVA,qa.course.controller.CourseControllerTest#createsDraft,VERIFIED
 TC-002,JAVA,qa.course.controller.CourseControllerTest#createsDraft,VERIFIED
-TC-003,UNMAPPED,,PENDING
-TC-004,UNMAPPED,,PENDING
+TC-003,JAVA,PostgreSQL End-to-End Course API Tests#returnsEmptyCourseCollection,VERIFIED
+TC-004,JAVA,PostgreSQL End-to-End Course API Tests#listsCoursesAcrossAllStatuses,VERIFIED
 TC-005,JAVA,qa.course.controller.CourseControllerTest#readsById,VERIFIED
-TC-006,UNMAPPED,,PENDING
-TC-007,UNMAPPED,,PENDING
-TC-008,UNMAPPED,,PENDING
-TC-009,UNMAPPED,,PENDING
-TC-010,UNMAPPED,,PENDING
-TC-011,UNMAPPED,,PENDING
-TC-012,UNMAPPED,,PENDING
+TC-006,JAVA,PostgreSQL End-to-End Course API Tests#updatesDraft,VERIFIED
+TC-007,JAVA,PostgreSQL End-to-End Course API Tests#updatesPublishedCourse,VERIFIED
+TC-008,JAVA,"PostgreSQL End-to-End Course API Tests#transition(String, String, String)[1]",VERIFIED
+TC-009,JAVA,"PostgreSQL End-to-End Course API Tests#transition(String, String, String)[2]",VERIFIED
+TC-010,JAVA,"PostgreSQL End-to-End Course API Tests#transition(String, String, String)[3]",VERIFIED
+TC-011,JAVA,PostgreSQL End-to-End Course API Tests#listsOnlyPublished,VERIFIED
+TC-012,JAVA,PostgreSQL End-to-End Course API Tests#returnsEmptyPublishedCollection,VERIFIED
 TC-013,JAVA,qa.course.controller.CourseValidationTest#blankCode(String)[1],VERIFIED
 TC-014,JAVA,qa.course.controller.CourseValidationTest#blankCode(String)[3],VERIFIED
 TC-015,UNMAPPED,,PENDING

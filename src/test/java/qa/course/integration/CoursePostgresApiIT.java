@@ -671,4 +671,312 @@ class CoursePostgresApiIT
         );
     }
 
+
+    // =====================================================
+    // API-PG-032 / TC-003 / API-002
+    // =====================================================
+
+    @Test
+    @DisplayName("API-PG-032 - Return empty course collection")
+    void returnsEmptyCourseCollection() {
+
+        assertEquals(
+                0,
+                db.rows().size()
+        );
+
+        Response response = api()
+                .get();
+
+        response.then()
+                .statusCode(200)
+                .contentType(
+                        io.restassured.http.ContentType.JSON
+                )
+                .body(
+                        "$",
+                        org.hamcrest.Matchers.empty()
+                );
+
+        assertEquals(
+                0,
+                db.rows().size()
+        );
+    }
+
+
+    // =====================================================
+    // API-PG-033 / TC-004 / API-002
+    // =====================================================
+
+    @Test
+    @DisplayName("API-PG-033 - List courses across all statuses")
+    void listsCoursesAcrossAllStatuses() {
+
+        UUID draft = create("DRV-001");
+
+        UUID published = create("DRV-002");
+
+        UUID archived = create("DRV-003");
+
+        api()
+                .patch("/" + published + "/publish")
+                .then()
+                .statusCode(200);
+
+        api()
+                .patch("/" + archived + "/archive")
+                .then()
+                .statusCode(200);
+
+        var before = db.rows();
+
+        Response response = api()
+                .get();
+
+        response.then()
+                .statusCode(200)
+                .contentType(
+                        io.restassured.http.ContentType.JSON
+                );
+
+        List<String> identifiers = response
+                .jsonPath()
+                .getList("id", String.class);
+
+        assertEquals(
+                3,
+                identifiers.size()
+        );
+
+        assertEquals(
+                java.util.Set.of(
+                        draft.toString(),
+                        published.toString(),
+                        archived.toString()
+                ),
+                new java.util.HashSet<>(identifiers)
+        );
+
+        List<String> statuses = response
+                .jsonPath()
+                .getList("status", String.class);
+
+        assertEquals(
+                3,
+                statuses.size()
+        );
+
+        java.util.Map<String, String> actual =
+                new java.util.HashMap<>();
+
+        for (int index = 0; index < identifiers.size(); index++) {
+
+            actual.put(
+                    identifiers.get(index),
+                    statuses.get(index)
+            );
+        }
+
+        assertEquals(
+                "DRAFT",
+                actual.get(draft.toString())
+        );
+
+        assertEquals(
+                "PUBLISHED",
+                actual.get(published.toString())
+        );
+
+        assertEquals(
+                "ARCHIVED",
+                actual.get(archived.toString())
+        );
+
+        assertEquals(
+                before,
+                db.rows()
+        );
+    }
+
+
+    // =====================================================
+    // API-PG-034 / TC-007 / API-004
+    // =====================================================
+
+    @Test
+    @DisplayName("API-PG-034 - Update a published course")
+    void updatesPublishedCourse() {
+
+        UUID id = create("DRV-001");
+
+        api()
+                .patch("/" + id + "/publish")
+                .then()
+                .statusCode(200)
+                .body(
+                        "status",
+                        org.hamcrest.Matchers.equalTo("PUBLISHED")
+                );
+
+        var body = data("DRV-001");
+
+        body.put(
+                "title",
+                "Advanced motorway driving"
+        );
+
+        body.put(
+                "description",
+                "Updated published driving course"
+        );
+
+        body.put(
+                "durationMinutes",
+                120
+        );
+
+        Response response = api()
+                .body(body)
+                .put("/" + id);
+
+        response.then()
+                .statusCode(200);
+
+        assertEquals(
+                id.toString(),
+                response.jsonPath().getString("id")
+        );
+
+        assertEquals(
+                "DRV-001",
+                response.jsonPath().getString("code")
+        );
+
+        assertEquals(
+                "Advanced motorway driving",
+                response.jsonPath().getString("title")
+        );
+
+        assertEquals(
+                "Updated published driving course",
+                response.jsonPath().getString("description")
+        );
+
+        assertEquals(
+                120,
+                response.jsonPath().getInt("durationMinutes")
+        );
+
+        assertEquals(
+                "PUBLISHED",
+                response.jsonPath().getString("status")
+        );
+
+        UUID persistedId = db.matches(
+                response,
+                body,
+                "PUBLISHED",
+                2
+        );
+
+        assertEquals(
+                id,
+                persistedId
+        );
+
+        assertEquals(
+                1,
+                db.rows().size()
+        );
+
+        String storedTitle = sql.queryForObject(
+                """
+                SELECT title
+                FROM trustqa.courses
+                WHERE id = ?
+                """,
+                String.class,
+                id
+        );
+
+        assertEquals(
+                "Advanced motorway driving",
+                storedTitle
+        );
+
+        String storedStatus = sql.queryForObject(
+                """
+                SELECT status
+                FROM trustqa.courses
+                WHERE id = ?
+                """,
+                String.class,
+                id
+        );
+
+        assertEquals(
+                "PUBLISHED",
+                storedStatus
+        );
+    }
+
+
+    // =====================================================
+    // API-PG-035 / TC-012 / API-007
+    // =====================================================
+
+    @Test
+    @DisplayName("API-PG-035 - Return empty published collection")
+    void returnsEmptyPublishedCollection() {
+
+        create("DRV-001");
+
+        UUID archived = create("DRV-002");
+
+        api()
+                .patch("/" + archived + "/archive")
+                .then()
+                .statusCode(200);
+
+        var before = db.rows();
+
+        assertEquals(
+                2,
+                before.size()
+        );
+
+        Long publishedCount = sql.queryForObject(
+                """
+                SELECT COUNT(*)
+                FROM trustqa.courses
+                WHERE status = 'PUBLISHED'
+                """,
+                Long.class
+        );
+
+        assertEquals(
+                0L,
+                publishedCount.longValue()
+        );
+
+        Response response = api()
+                .get("/published");
+
+        response.then()
+                .statusCode(200)
+                .contentType(
+                        io.restassured.http.ContentType.JSON
+                )
+                .body(
+                        "$",
+                        org.hamcrest.Matchers.empty()
+                );
+
+        assertEquals(
+                before,
+                db.rows()
+        );
+    }
+
 }
