@@ -438,6 +438,15 @@ for additional instructions.
 | [Release architecture](docs/architecture/release-architecture.md) | Secure software delivery |
 | [Sequence diagrams](docs/architecture/sequence-diagrams.md) | Application and testing interactions |
 
+### Test engineering documentation
+
+| Document | Description |
+|---|---|
+| [Test strategy](docs/testing/test-strategy.md) | Testing objectives, scope, environments and quality gates |
+| [Risk register](docs/testing/risk-register.md) | Risk assessment and testing priorities |
+| [Test design techniques](docs/testing/test-design-techniques.md) | Equivalence partitioning, boundaries and decision tables |
+| [Defect management](docs/testing/defect-management.md) | Defect classification, investigation and lifecycle |
+
 ### Release documentation
 
 
