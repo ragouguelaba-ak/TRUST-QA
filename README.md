@@ -447,6 +447,16 @@ for additional instructions.
 | [Test design techniques](docs/testing/test-design-techniques.md) | Equivalence partitioning, boundaries and decision tables |
 | [Defect management](docs/testing/defect-management.md) | Defect classification, investigation and lifecycle |
 
+### Requirements and test management
+
+| Document | Description |
+|---|---|
+| [Test plan](docs/testing/test-plan.md) | Formal test execution approach |
+| [Requirements inventory](docs/testing/data/requirements.csv) | Functional and non-functional requirements |
+| [Test case catalog](docs/testing/data/test-cases.csv) | Detailed designed test scenarios |
+| [Requirements traceability](docs/testing/requirements-traceability.md) | Requirements and execution evidence |
+| [Automation mapping](docs/testing/data/automation-mapping.csv) | Reviewed automation references |
+
 ### Release documentation
 
 

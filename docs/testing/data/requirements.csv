@@ -1,0 +1,31 @@
+requirement_id,category,description,priority,risk_id,source
+API-001,Functional,Create a course and return an HTTP 201 response with a Location header,P1,RSK-003,CourseController.java
+API-002,Functional,Retrieve the complete course collection,P2,RSK-004,CourseController.java
+API-003,Functional,Retrieve an existing course by UUID,P1,RSK-004,CourseController.java
+API-004,Functional,Update an editable course,P1,RSK-007,CourseController.java
+API-005,Functional,Publish a draft course,P1,RSK-007,CourseController.java
+API-006,Functional,Archive an active course,P1,RSK-007,CourseController.java
+API-007,Functional,Return only published courses,P1,RSK-007,CourseService.java
+VAL-001,Validation,Course code must be nonblank,P1,RSK-003,CourseRequest.java
+VAL-002,Validation,Course code must contain at most 50 characters after stripping,P1,RSK-003,CourseRequest.java
+VAL-003,Validation,Course title must be nonblank,P1,RSK-003,CourseRequest.java
+VAL-004,Validation,Course title must contain at most 200 characters after stripping,P1,RSK-003,CourseRequest.java
+VAL-005,Validation,Optional course description must contain at most 2000 characters,P2,RSK-003,CourseRequest.java
+VAL-006,Validation,Course duration must be present and at least one minute,P1,RSK-003,CourseRequest.java
+VAL-007,Validation,Strip surrounding whitespace from code and title,P2,RSK-003,CourseRequest.java
+BUS-001,Business,Reject duplicate course codes during creation,P1,RSK-001,CourseService.java
+BUS-002,Business,Permit course update using its unchanged course code,P1,RSK-001,CourseService.java
+BUS-003,Business,Reject update to an already occupied course code,P1,RSK-001,CourseService.java
+BUS-004,Business,Reject edits to archived courses,P1,RSK-007,CourseService.java
+BUS-005,Business,Reject publication of non-draft courses,P1,RSK-007,CourseService.java
+BUS-006,Business,Reject repeated archival of archived courses,P1,RSK-007,CourseService.java
+ERR-001,ErrorHandling,Return INVALID_ID for malformed UUID path values,P2,RSK-004,GlobalExceptionHandler.java
+ERR-002,ErrorHandling,Return INVALID_BODY for unreadable request bodies,P1,RSK-003,GlobalExceptionHandler.java
+ERR-003,ErrorHandling,Return COURSE_NOT_FOUND for unknown course identifiers,P1,RSK-004,GlobalExceptionHandler.java
+ERR-004,ErrorHandling,Return sorted distinct invalid field names for request validation failures,P2,RSK-004,GlobalExceptionHandler.java
+ERR-005,ErrorHandling,Map optimistic locking failures to VERSION_CONFLICT,P0,RSK-002,GlobalExceptionHandler.java
+ERR-006,ErrorHandling,Map recognized database uniqueness violations to UNIQUE_CONFLICT,P1,RSK-001,GlobalExceptionHandler.java
+NFR-001,Concurrency,Prevent silent lost updates during concurrent modifications,P0,RSK-002,CourseConcurrencyIT.java
+NFR-002,DataIntegrity,Preserve consistent database state after failed transactional operations,P1,RSK-005,CourseService.java
+NFR-003,Performance,Meet the configured performance quality thresholds,P1,RSK-008,performance-summary.py
+NFR-004,ReleaseIntegrity,Verify release checksums signatures and artifact provenance,P0,RSK-011,verify-downloaded-release.sh

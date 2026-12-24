@@ -1,0 +1,51 @@
+test_case_id,requirement_id,title,technique,precondition,action,expected_result
+TC-001,API-001,Create valid course,Positive,Unique course code available,POST valid course,HTTP 201 with course representation
+TC-002,API-001,Verify creation Location header,Contract,Unique course code available,POST valid course,Location equals /api/courses/{created-id}
+TC-003,API-002,List empty course collection,EquivalencePartitioning,No courses exist,GET /api/courses,HTTP 200 with empty collection
+TC-004,API-002,List existing courses,Positive,Multiple courses exist,GET /api/courses,HTTP 200 containing existing courses
+TC-005,API-003,Retrieve existing course,Positive,Course exists,GET /api/courses/{id},HTTP 200 with matching course identifier
+TC-006,API-004,Update draft course,StateTransition,Draft course exists,PUT valid modified course,HTTP 200 with updated values
+TC-007,API-004,Update published course,StateTransition,Published course exists,PUT valid modified course,HTTP 200 with updated values
+TC-008,API-005,Publish draft course,StateTransition,Draft course exists,PATCH /api/courses/{id}/publish,HTTP 200 with PUBLISHED status
+TC-009,API-006,Archive draft course,StateTransition,Draft course exists,PATCH /api/courses/{id}/archive,HTTP 200 with ARCHIVED status
+TC-010,API-006,Archive published course,StateTransition,Published course exists,PATCH /api/courses/{id}/archive,HTTP 200 with ARCHIVED status
+TC-011,API-007,Filter published courses,EquivalencePartitioning,Draft published and archived courses exist,GET /api/courses/published,HTTP 200 containing only published courses
+TC-012,API-007,Retrieve empty published collection,BoundaryValue,No published courses exist,GET /api/courses/published,HTTP 200 with empty collection
+TC-013,VAL-001,Reject null course code,Negative,Other fields valid,POST course with null code,HTTP 400 VALIDATION_FAILED including code
+TC-014,VAL-001,Reject whitespace course code,EquivalencePartitioning,Other fields valid,POST whitespace-only code,HTTP 400 VALIDATION_FAILED including code
+TC-015,VAL-002,Accept 49 character code,BoundaryValue,Unique code available,POST code of length 49,HTTP 201
+TC-016,VAL-002,Accept 50 character code,BoundaryValue,Unique code available,POST code of length 50,HTTP 201
+TC-017,VAL-002,Reject 51 character code,BoundaryValue,Other fields valid,POST code of length 51,HTTP 400 VALIDATION_FAILED including code
+TC-018,VAL-003,Reject null course title,Negative,Other fields valid,POST null title,HTTP 400 VALIDATION_FAILED including title
+TC-019,VAL-003,Reject blank course title,EquivalencePartitioning,Other fields valid,POST blank title,HTTP 400 VALIDATION_FAILED including title
+TC-020,VAL-004,Accept 199 character title,BoundaryValue,Other fields valid,POST title of length 199,HTTP 201
+TC-021,VAL-004,Accept 200 character title,BoundaryValue,Other fields valid,POST title of length 200,HTTP 201
+TC-022,VAL-004,Reject 201 character title,BoundaryValue,Other fields valid,POST title of length 201,HTTP 400 VALIDATION_FAILED including title
+TC-023,VAL-005,Accept null description,EquivalencePartitioning,Other fields valid,POST null description,HTTP 201
+TC-024,VAL-005,Accept 1999 character description,BoundaryValue,Other fields valid,POST description of length 1999,HTTP 201
+TC-025,VAL-005,Accept 2000 character description,BoundaryValue,Other fields valid,POST description of length 2000,HTTP 201
+TC-026,VAL-005,Reject 2001 character description,BoundaryValue,Other fields valid,POST description of length 2001,HTTP 400 VALIDATION_FAILED including description
+TC-027,VAL-006,Reject missing duration,Negative,Other fields valid,POST without durationMinutes,HTTP 400 VALIDATION_FAILED including durationMinutes
+TC-028,VAL-006,Reject zero duration,BoundaryValue,Other fields valid,POST durationMinutes equal to 0,HTTP 400 VALIDATION_FAILED
+TC-029,VAL-006,Accept minimum duration,BoundaryValue,Other fields valid,POST durationMinutes equal to 1,HTTP 201
+TC-030,VAL-006,Accept duration above minimum,BoundaryValue,Other fields valid,POST durationMinutes equal to 2,HTTP 201
+TC-031,VAL-006,Reject negative duration,EquivalencePartitioning,Other fields valid,POST durationMinutes equal to -1,HTTP 400 VALIDATION_FAILED
+TC-032,VAL-007,Normalize course code,Positive,Normalized code available,POST code with surrounding spaces,Stored and returned code is stripped
+TC-033,VAL-007,Normalize course title,Positive,Unique course code available,POST title with surrounding spaces,Stored and returned title is stripped
+TC-034,BUS-001,Reject duplicate creation,DecisionTable,Course code already exists,POST same course code,HTTP 409 DUPLICATE_CODE
+TC-035,BUS-002,Update using unchanged code,DecisionTable,Editable course exists,PUT unchanged code with modified title,HTTP 200 and new title persisted
+TC-036,BUS-003,Reject occupied code during update,DecisionTable,Two courses exist,PUT first course using second course code,HTTP 409 DUPLICATE_CODE
+TC-037,BUS-004,Reject archived course modification,StateTransition,Archived course exists,PUT modified fields,HTTP 409 INVALID_STATUS
+TC-038,BUS-005,Reject repeated publication,StateTransition,Published course exists,PATCH publish,HTTP 409 INVALID_STATUS
+TC-039,BUS-005,Reject publication of archived course,StateTransition,Archived course exists,PATCH publish,HTTP 409 INVALID_STATUS
+TC-040,BUS-006,Reject repeated archival,StateTransition,Archived course exists,PATCH archive,HTTP 409 INVALID_STATUS
+TC-041,ERR-001,Reject malformed UUID,Negative,Application available,GET /api/courses/not-a-uuid,HTTP 400 INVALID_ID
+TC-042,ERR-002,Reject malformed JSON,Negative,Application available,POST incomplete JSON body,HTTP 400 INVALID_BODY
+TC-043,ERR-003,Retrieve unknown course,Negative,Valid unused UUID available,GET unknown UUID,HTTP 404 COURSE_NOT_FOUND
+TC-044,ERR-004,Verify multiple validation errors,Contract,Application available,POST blank code and title with zero duration,HTTP 400 with sorted distinct invalid fields
+TC-045,ERR-005,Verify optimistic locking error mapping,ExceptionMapping,Service simulates optimistic lock failure,Submit update request,HTTP 409 VERSION_CONFLICT
+TC-046,ERR-006,Verify database uniqueness error mapping,ExceptionMapping,Service simulates recognized uniqueness failure,Submit creation request,HTTP 409 UNIQUE_CONFLICT
+TC-047,NFR-001,Prevent lost concurrent updates,Concurrency,Two operations observe the same version,Execute competing modifications,Stale update rejected and committed data preserved
+TC-048,NFR-002,Verify transactional rollback,Transaction,Known persistent state exists,Execute operation that fails before commit,Original committed state preserved
+TC-049,NFR-003,Verify performance quality thresholds,Performance,Isolated performance environment available,Execute configured k6 scenario,Configured functional latency and database gates pass
+TC-050,NFR-004,Verify published release integrity,ReleaseVerification,Published release and trusted commit available,Execute consumer verification,Checksums signature metadata and provenance verified
